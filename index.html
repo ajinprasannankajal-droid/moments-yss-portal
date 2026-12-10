@@ -109,7 +109,7 @@
 
   <script>
     const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // sb_publishable_... ഇടുക
+    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // ഇവിടെ നിങ്ങളുടെ sb_publishable_... കീ പേസ്റ്റ് ചെയ്യുക
 
     let portalData = {
       members: [],
@@ -196,7 +196,6 @@
     }
 
     function getPl2Balance(rows) {
-      // ഓരോ sheet_name / loan_id-യുടെയും അവസാനത്തെ final_balance അല്ലെങ്കിൽ balance കൂട്ടുന്നു
       const map = new Map();
       rows.forEach((r) => {
         const key = `${r.sheet_name || ""}__${r.loan_id || ""}`;
