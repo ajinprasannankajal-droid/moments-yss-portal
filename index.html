@@ -1,0 +1,60 @@
+const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // sb_publishable_... ഇടുക
+
+async function fetchTable(tableName) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}?select=*`, {
+    headers: {
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    }
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to load ${tableName}: ${res.status}`);
+  }
+  return await res.json();
+}
+
+async function loadAllPortalData() {
+  const [
+    members,
+    personalLoans,
+    personalLoan2,
+    onamLoans,
+    onamMonthly,
+    tripLoans,
+    chittyFund,
+    marriageAdvance,
+    updatesReports
+  ] = await Promise.all([
+    fetchTable("members"),
+    fetchTable("personal_loans"),
+    fetchTable("personal_loan_2"),
+    fetchTable("onam_loans"),
+    fetchTable("onam_monthly"),
+    fetchTable("trip_loans"),
+    fetchTable("chitty_fund"),
+    fetchTable("marriage_advance"),
+    fetchTable("updates_reports")
+  ]);
+
+  const totalSavings = members.reduce((sum, r) => sum + Number(r.saving || 0), 0);
+  const totalChitty = chittyFund.reduce((sum, r) => sum + Number(r.amount_paid || 0), 0);
+  const totalOnamMonthly = onamMonthly.reduce((sum, r) => sum + Number(r.total_paid || 0), 0);
+
+  return {
+    members,
+    personalLoans,
+    personalLoan2,
+    onamLoans,
+    onamMonthly,
+    tripLoans,
+    chittyFund,
+    marriageAdvance,
+    updatesReports,
+    totals: {
+      totalSavings,
+      totalChitty,
+      totalOnamMonthly
+    }
+  };
+}
