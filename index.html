@@ -13,58 +13,93 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #22c55e;
+      --danger: #f87171;
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1200px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
     h1 { font-size: 1.35rem; color: var(--accent); }
     .sub { font-size: 0.85rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
     .btn {
       background: var(--accent); color: #062033; border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.92; }
+    .btn-ghost {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-green { background: var(--accent-2); color: #052e16; }
+    .btn-danger { background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid rgba(248, 113, 113, 0.4); }
+    .btn-mini { padding: 4px 8px; font-size: 0.78rem; border-radius: 6px; cursor: pointer; border: none; }
+
     .cards {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px; margin-bottom: 18px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
     }
-    .card-title { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
-    .card-val { font-size: 1.25rem; font-weight: 700; color: var(--accent-2); }
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-    }
+    .card-title { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .card-val { font-size: 1.22rem; font-weight: 700; color: var(--accent-2); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.86rem;
     }
     .tab-btn.active { background: var(--accent); color: #062033; font-weight: 700; border-color: var(--accent); }
+
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
     }
     .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px;
     }
     select, input {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 10px; border-radius: 8px; font-size: 0.9rem;
+      padding: 8px 10px; border-radius: 8px; font-size: 0.88rem;
     }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td {
       padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
     }
     th { background: var(--card-2); color: var(--accent); position: sticky; top: 0; }
-    .status { padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; background: #1e3a5f; color: #7dd3fc; }
+    tr:hover td { background: rgba(56, 189, 248, 0.05); }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; background: rgba(34, 197, 94, 0.15); color: var(--accent-2); }
     .msg { padding: 14px; color: var(--muted); }
-    .err { color: #f87171; }
+    .err { color: var(--danger); }
+
+    .member-box {
+      margin-top: 16px; padding: 14px; background: var(--card-2);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.75);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--accent); }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select { width: 100%; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -74,7 +109,13 @@
         <h1>MOMENTS YSS — Financial Portal</h1>
         <div class="sub" id="statusText">Supabase ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</div>
       </div>
-      <button class="btn" onclick="initPortal()">Refresh Data</button>
+      <div class="actions">
+        <span id="adminBadge" class="badge hidden">Admin Mode</span>
+        <button class="btn btn-green hidden" id="addRowBtn" onclick="openFormModal('add')">+ Add Entry</button>
+        <button class="btn-ghost" onclick="initPortal()">Refresh</button>
+        <button class="btn" id="loginOpenBtn" onclick="openLoginModal()">Admin Login</button>
+        <button class="btn-ghost hidden" id="logoutBtn" onclick="logoutAdmin()">Logout</button>
+      </div>
     </header>
 
     <section class="cards" id="summaryCards"></section>
@@ -93,36 +134,140 @@
 
     <section class="panel">
       <div class="toolbar">
-        <div id="filterControls" style="display:flex; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <select id="memberFilter" onchange="renderActiveTab()">
             <option value="">എല്ലാ മെമ്പർമാരും</option>
+          </select>
+          <select id="memberProfileSelect" onchange="renderMemberCompleteDetails()">
+            <option value="">-- Complete Member Summary --</option>
           </select>
           <input type="text" id="searchInput" placeholder="തിരയുക..." oninput="renderActiveTab()" />
         </div>
         <div class="sub" id="rowCount"></div>
       </div>
+
       <div class="table-wrap" id="tableContainer">
         <div class="msg">ഡാറ്റ കാത്തിരിക്കുന്നു...</div>
       </div>
+
+      <div id="memberDetailsContainer" class="member-box hidden"></div>
     </section>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Admin Login</h2>
+      <p class="sub" style="margin-bottom:12px;">Supabase Auth ഇമെയിൽ & പാസ്‌വേഡ് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.</p>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="adminEmail" placeholder="admin@example.com" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="adminPassword" placeholder="Password" />
+      </div>
+      <div id="loginErr" class="err" style="font-size:0.84rem; min-height:18px;"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeLoginModal()">Cancel</button>
+        <button class="btn" onclick="loginWithSupabase()">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT MODAL -->
+  <div id="formModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2 id="formTitle">Entry</h2>
+      <div id="formFields"></div>
+      <div id="formErr" class="err" style="font-size:0.84rem; min-height:18px;"></div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="closeFormModal()">Cancel</button>
+        <button class="btn btn-green" onclick="saveFormEntry()">Save</button>
+      </div>
+    </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c-sp9BqgKtBSvmMO3CpxGA_JrEA3cRv"; 
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c-sp9BqgKtBSvmMO3CpxGA_JrEA3cRv"; // sb_publishable_... ഇടുക
 
-    let portalData = {
-      members: [],
-      personal_loans: [],
-      personal_loan_2: [],
-      onam_loans: [],
-      onam_monthly: [],
-      trip_loans: [],
-      chitty_fund: [],
-      marriage_advance: [],
-      updates_reports: []
+    const TABLE_SCHEMAS = {
+      members: { pk: "id", fields: ["id", "name", "saving", "photo"] },
+      personal_loans: { pk: "id", fields: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
+      personal_loan_2: { pk: "id", fields: ["sheet_name", "tx_date", "loan_id", "trans_type", "paid_amount", "loan_amount", "months_passed", "total_interest_due", "interest_paid", "total_payable", "total_paid", "fine", "principal_paid", "final_balance", "closing_date", "status", "as_of_date"] },
+      onam_loans: { pk: "id", fields: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
+      onam_monthly: { pk: "member_id", fields: ["member_id", "member_name", "fine", "total_paid", "total_months"] },
+      trip_loans: { pk: "id", fields: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
+      chitty_fund: { pk: "member_id", fields: ["member_id", "member_name", "installment", "amount_paid", "remarks"] },
+      marriage_advance: { pk: "id", fields: ["sl_no", "member_name", "amount", "trans_date", "due_date", "closing_date", "fine", "total_payable", "total_paid", "as_of_date"] },
+      updates_reports: { pk: "id", fields: ["update_date", "title", "budget_details_link", "media_link"] }
     };
+
+    let portalData = Object.fromEntries(Object.keys(TABLE_SCHEMAS).map(k => [k, []]));
     let activeTab = "members";
+    let adminSession = JSON.parse(localStorage.getItem("moments_yss_session") || "null");
+    let editMode = { type: "add", row: null };
+
+    function getBearerToken() {
+      return adminSession?.access_token || SUPABASE_PUBLISHABLE_KEY;
+    }
+
+    function isAdmin() {
+      return Boolean(adminSession?.access_token);
+    }
+
+    function updateAdminUI() {
+      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin());
+      document.getElementById("addRowBtn").classList.toggle("hidden", !isAdmin());
+      document.getElementById("loginOpenBtn").classList.toggle("hidden", isAdmin());
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isAdmin());
+      renderActiveTab();
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginErr").textContent = "";
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+    }
+
+    async function loginWithSupabase() {
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error_description || data.msg || "Login failed");
+        }
+        adminSession = data;
+        localStorage.setItem("moments_yss_session", JSON.stringify(data));
+        closeLoginModal();
+        updateAdminUI();
+        await initPortal();
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    function logoutAdmin() {
+      adminSession = null;
+      localStorage.removeItem("moments_yss_session");
+      updateAdminUI();
+    }
 
     function num(v) {
       const n = Number(String(v ?? 0).replace(/[₹,\s]/g, ""));
@@ -130,14 +275,22 @@
     }
 
     function fmt(v) {
-      return "₹" + num(v).toLocaleString("en-IN");
+      return "₹" + num(v).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function fetchTable(tableName) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}?select=*`, {
         headers: {
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          "Authorization": `Bearer ${getBearerToken()}`
         }
       });
       if (!res.ok) {
@@ -154,8 +307,8 @@
       tableEl.innerHTML = `<div class="msg">ലോഡ് ചെയ്യുന്നു...</div>`;
 
       try {
-        const tables = Object.keys(portalData);
-        const results = await Promise.all(tables.map((t) => fetchTable(t)));
+        const tables = Object.keys(TABLE_SCHEMAS);
+        const results = await Promise.all(tables.map(t => fetchTable(t)));
         tables.forEach((t, idx) => {
           portalData[t] = Array.isArray(results[idx]) ? results[idx] : [];
         });
@@ -163,32 +316,39 @@
         populateMemberFilter();
         renderSummaryCards();
         renderActiveTab();
-        statusEl.textContent = "Supabase-മായി കണക്ട് ചെയ്തു (Live)";
+        renderMemberCompleteDetails();
+        statusEl.textContent = isAdmin()
+          ? `Admin Logged In (${adminSession.user?.email || ""}) • Live`
+          : "Supabase-മായി കണക്ട് ചെയ്തു (Live)";
       } catch (err) {
         console.error(err);
         statusEl.innerHTML = `<span class="err">ഡാറ്റ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല</span>`;
-        tableEl.innerHTML = `<div class="msg err">Error: ${err.message}<br>Supabase URL, Publishable Key, RLS policy എന്നിവ പരിശോധിക്കുക.</div>`;
+        tableEl.innerHTML = `<div class="msg err">Error: ${escapeHtml(err.message)}</div>`;
       }
     }
 
     function populateMemberFilter() {
       const sel = document.getElementById("memberFilter");
-      const current = sel.value;
-      const names = new Set();
+      const profSel = document.getElementById("memberProfileSelect");
+      const curFilter = sel.value;
+      const curProf = profSel.value;
 
-      portalData.members.forEach((m) => m.name && names.add(m.name.trim()));
-      portalData.personal_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
-      portalData.personal_loan_2.forEach((r) => r.sheet_name && names.add(r.sheet_name.trim()));
-      portalData.onam_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
-      portalData.onam_monthly.forEach((r) => r.member_name && names.add(r.member_name.trim()));
-      portalData.trip_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
-      portalData.chitty_fund.forEach((r) => r.member_name && names.add(r.member_name.trim()));
-      portalData.marriage_advance.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      const names = new Set();
+      portalData.members.forEach(m => m.name && names.add(m.name.trim()));
+      ["personal_loans", "onam_loans", "onam_monthly", "trip_loans", "chitty_fund", "marriage_advance"].forEach(t => {
+        portalData[t].forEach(r => r.member_name && names.add(r.member_name.trim()));
+      });
+      portalData.personal_loan_2.forEach(r => r.sheet_name && names.add(r.sheet_name.trim()));
 
       const sorted = Array.from(names).sort((a, b) => a.localeCompare(b));
       sel.innerHTML = `<option value="">എല്ലാ മെമ്പർമാരും</option>` +
-        sorted.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
-      if (sorted.includes(current)) sel.value = current;
+        sorted.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (sorted.includes(curFilter)) sel.value = curFilter;
+
+      const memberOnly = [...new Set(portalData.members.map(m => m.name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      profSel.innerHTML = `<option value="">-- Complete Member Summary --</option>` +
+        memberOnly.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (memberOnly.includes(curProf)) profSel.value = curProf;
     }
 
     function sumField(rows, field) {
@@ -197,12 +357,12 @@
 
     function getPl2Balance(rows) {
       const map = new Map();
-      rows.forEach((r) => {
+      rows.forEach(r => {
         const key = `${r.sheet_name || ""}__${r.loan_id || ""}`;
         map.set(key, num(r.final_balance ?? r.balance));
       });
       let total = 0;
-      map.forEach((val) => { total += val; });
+      map.forEach(val => { total += val; });
       return total;
     }
 
@@ -229,16 +389,8 @@
       ];
 
       document.getElementById("summaryCards").innerHTML = cards
-        .map((c) => `<div class="card"><div class="card-title">${c.title}</div><div class="card-val">${c.val}</div></div>`)
+        .map(c => `<div class="card"><div class="card-title">${c.title}</div><div class="card-val">${c.val}</div></div>`)
         .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function matchesMemberAndSearch(row, memberVal, searchVal) {
@@ -248,115 +400,187 @@
       return JSON.stringify(row).toLowerCase().includes(searchVal);
     }
 
-    function buildTable(headers, rows) {
-      if (!rows.length) {
-        return `<div class="msg">ഡാറ്റ ലഭ്യമല്ല.</div>`;
-      }
-      const thead = `<thead><tr>${headers.map((h) => `<th>${h.label}</th>`).join("")}</tr></thead>`;
-      const tbody = `<tbody>${rows.map((r) => {
-        const tds = headers.map((h) => {
-          const raw = h.render ? h.render(r) : r[h.key];
-          return `<td>${raw ?? ""}</td>`;
-        }).join("");
-        return `<tr>${tds}</tr>`;
-      }).join("")}</tbody>`;
-      return `<table>${thead}${tbody}</table>`;
-    }
-
     function renderActiveTab() {
       const memberVal = document.getElementById("memberFilter").value.trim();
       const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
-      const rows = (portalData[activeTab] || []).filter((r) => matchesMemberAndSearch(r, memberVal, searchVal));
+      const rows = (portalData[activeTab] || []).filter(r => matchesMemberAndSearch(r, memberVal, searchVal));
 
       document.getElementById("rowCount").textContent = `${rows.length} records`;
 
-      const configs = {
-        members: [
-          { label: "ID", render: (r) => escapeHtml(r.id) },
-          { label: "Name", render: (r) => escapeHtml(r.name) },
-          { label: "Savings", render: (r) => fmt(r.saving) },
-          { label: "Photo", render: (r) => r.photo ? `<a href="${escapeHtml(r.photo)}" target="_blank" style="color:#38bdf8">Link</a>` : "-" }
-        ],
-        personal_loans: [
-          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
-          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Amount", render: (r) => fmt(r.amount) },
-          { label: "Repaid", render: (r) => fmt(r.repaid) },
-          { label: "Balance", render: (r) => fmt(r.balance) },
-          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
-        ],
-        personal_loan_2: [
-          { label: "Member / Sheet", render: (r) => escapeHtml(r.sheet_name) },
-          { label: "Date", render: (r) => escapeHtml(r.tx_date) },
-          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
-          { label: "Type", render: (r) => escapeHtml(r.trans_type) },
-          { label: "Paid", render: (r) => fmt(r.paid_amount) },
-          { label: "Total Paid", render: (r) => fmt(r.total_paid) },
-          { label: "Final Balance", render: (r) => fmt(r.final_balance) },
-          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
-        ],
-        onam_loans: [
-          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
-          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Amount", render: (r) => fmt(r.amount) },
-          { label: "Repaid", render: (r) => fmt(r.repaid) },
-          { label: "Balance", render: (r) => fmt(r.balance) },
-          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
-        ],
-        onam_monthly: [
-          { label: "ID", render: (r) => escapeHtml(r.member_id) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Months", render: (r) => escapeHtml(r.total_months) },
-          { label: "Fine", render: (r) => fmt(r.fine) },
-          { label: "Total Paid", render: (r) => fmt(r.total_paid) }
-        ],
-        trip_loans: [
-          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
-          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Amount", render: (r) => fmt(r.amount) },
-          { label: "Repaid", render: (r) => fmt(r.repaid) },
-          { label: "Balance", render: (r) => fmt(r.balance) },
-          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
-        ],
-        chitty_fund: [
-          { label: "ID", render: (r) => escapeHtml(r.member_id) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Installment", render: (r) => escapeHtml(r.installment) },
-          { label: "Amount Paid", render: (r) => fmt(r.amount_paid) },
-          { label: "Remarks", render: (r) => escapeHtml(r.remarks) }
-        ],
-        marriage_advance: [
-          { label: "Sl No", render: (r) => escapeHtml(r.sl_no) },
-          { label: "Member", render: (r) => escapeHtml(r.member_name) },
-          { label: "Amount", render: (r) => fmt(r.amount) },
-          { label: "Trans Date", render: (r) => escapeHtml(r.trans_date) },
-          { label: "Due Date", render: (r) => escapeHtml(r.due_date) },
-          { label: "Payable", render: (r) => fmt(r.total_payable) },
-          { label: "Paid", render: (r) => fmt(r.total_paid) }
-        ],
-        updates_reports: [
-          { label: "Date", render: (r) => escapeHtml(r.update_date) },
-          { label: "Title", render: (r) => escapeHtml(r.title) },
-          { label: "Budget Link", render: (r) => r.budget_details_link ? `<a href="${escapeHtml(r.budget_details_link)}" target="_blank" style="color:#38bdf8">Open</a>` : "-" },
-          { label: "Media Link", render: (r) => r.media_link ? `<a href="${escapeHtml(r.media_link)}" target="_blank" style="color:#38bdf8">Open</a>` : "-" }
-        ]
-      };
+      if (!rows.length) {
+        document.getElementById("tableContainer").innerHTML = `<div class="msg">ഡാറ്റ ലഭ്യമല്ല.</div>`;
+        return;
+      }
 
-      document.getElementById("tableContainer").innerHTML = buildTable(configs[activeTab] || [], rows);
+      const schema = TABLE_SCHEMAS[activeTab];
+      const cols = schema.pk === "id" ? ["id", ...schema.fields] : schema.fields;
+
+      const thead = `<thead><tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join("")}${isAdmin() ? "<th>Actions</th>" : ""}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r, idx) => {
+        const tds = cols.map(c => {
+          const val = r[c];
+          if (typeof val === "string" && val.startsWith("http")) {
+            return `<td><a href="${escapeHtml(val)}" target="_blank" style="color:#38bdf8">Open</a></td>`;
+          }
+          return `<td>${escapeHtml(val ?? "")}</td>`;
+        }).join("");
+
+        const actionTd = isAdmin()
+          ? `<td>
+               <button class="btn-mini" style="background:var(--accent);color:#062033;" onclick="openFormModal('edit', ${idx})">Edit</button>
+               <button class="btn-mini btn-danger" onclick="deleteRow(${idx})">Delete</button>
+             </td>`
+          : "";
+        return `<tr>${tds}${actionTd}</tr>`;
+      }).join("")}</tbody>`;
+
+      document.getElementById("tableContainer").innerHTML = `<table>${thead}${tbody}</table>`;
+    }
+
+    function getFilteredRows() {
+      const memberVal = document.getElementById("memberFilter").value.trim();
+      const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
+      return (portalData[activeTab] || []).filter(r => matchesMemberAndSearch(r, memberVal, searchVal));
+    }
+
+    function openFormModal(type, rowIndex = null) {
+      if (!isAdmin()) return;
+      editMode = { type, row: rowIndex !== null ? getFilteredRows()[rowIndex] : null };
+      const schema = TABLE_SCHEMAS[activeTab];
+      document.getElementById("formTitle").textContent =
+        (type === "add" ? "Add New — " : "Edit — ") + activeTab;
+      document.getElementById("formErr").textContent = "";
+
+      document.getElementById("formFields").innerHTML = schema.fields.map(f => {
+        const val = editMode.row ? (editMode.row[f] ?? "") : "";
+        return `
+          <div class="field">
+            <label>${escapeHtml(f)}</label>
+            <input type="text" data-field="${escapeHtml(f)}" value="${escapeHtml(val)}" />
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("formModal").classList.remove("hidden");
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+    }
+
+    async function saveFormEntry() {
+      const schema = TABLE_SCHEMAS[activeTab];
+      const payload = {};
+      document.querySelectorAll("#formFields [data-field]").forEach(inp => {
+        payload[inp.dataset.field] = inp.value;
+      });
+
+      const errEl = document.getElementById("formErr");
+      errEl.textContent = "";
+
+      try {
+        let url = `${SUPABASE_URL}/rest/v1/${activeTab}`;
+        let method = "POST";
+
+        if (editMode.type === "edit" && editMode.row) {
+          const pkVal = editMode.row[schema.pk];
+          url += `?${encodeURIComponent(schema.pk)}=eq.${encodeURIComponent(pkVal)}`;
+          method = "PATCH";
+        }
+
+        const res = await fetch(url, {
+          method,
+          headers: {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${getBearerToken()}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(await res.text());
+        }
+
+        closeFormModal();
+        await initPortal();
+      } catch (e) {
+        errEl.textContent = e.message;
+      }
+    }
+
+    async function deleteRow(rowIndex) {
+      if (!isAdmin()) return;
+      const row = getFilteredRows()[rowIndex];
+      if (!row) return;
+      if (!confirm("ഈ റെക്കോർഡ് ഡിലീറ്റ് ചെയ്യണോ?")) return;
+
+      const schema = TABLE_SCHEMAS[activeTab];
+      const pkVal = row[schema.pk];
+      const url = `${SUPABASE_URL}/rest/v1/${activeTab}?${encodeURIComponent(schema.pk)}=eq.${encodeURIComponent(pkVal)}`;
+
+      try {
+        const res = await fetch(url, {
+          method: "DELETE",
+          headers: {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${getBearerToken()}`
+          }
+        });
+        if (!res.ok) {
+          throw new Error(await res.text());
+        }
+        await initPortal();
+      } catch (e) {
+        alert("Delete failed: " + e.message);
+      }
+    }
+
+    function renderMemberCompleteDetails() {
+      const memberName = document.getElementById("memberProfileSelect").value;
+      const box = document.getElementById("memberDetailsContainer");
+      if (!memberName) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const m = portalData.members.find(x => x.name === memberName) || {};
+      const pl = portalData.personal_loans.filter(x => x.member_name === memberName);
+      const pl2 = portalData.personal_loan_2.filter(x => x.sheet_name === memberName);
+      const ol = portalData.onam_loans.filter(x => x.member_name === memberName);
+      const om = portalData.onam_monthly.filter(x => x.member_name === memberName);
+      const tl = portalData.trip_loans.filter(x => x.member_name === memberName);
+      const cf = portalData.chitty_fund.filter(x => x.member_name === memberName);
+      const ma = portalData.marriage_advance.filter(x => x.member_name === memberName);
+
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <h3 style="margin-bottom: 8px; color: var(--accent);">${escapeHtml(memberName)} <span class="badge">${escapeHtml(m.id || "")}</span></h3>
+        <p style="margin-bottom: 10px;">Savings: <strong>${fmt(m.saving)}</strong></p>
+        <ul style="padding-left: 18px; line-height: 1.7; color: var(--muted);">
+          <li>Personal Loans: ${pl.length} record(s)</li>
+          <li>Personal Loan 2.0 Transactions: ${pl2.length} record(s)</li>
+          <li>Onam Loans: ${ol.length} record(s)</li>
+          <li>Onam Monthly: ${om.length ? fmt(om[0].total_paid) + " (" + escapeHtml(om[0].total_months || 0) + " months)" : "No record"}</li>
+          <li>Trip Loans: ${tl.length} record(s)</li>
+          <li>Chitty Fund: ${cf.length ? fmt(cf[0].amount_paid) + " (Installment: " + escapeHtml(cf[0].installment || 0) + ")" : "No record"}</li>
+          <li>Marriage Advance: ${ma.length} record(s)</li>
+        </ul>
+      `;
     }
 
     document.getElementById("tabsBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeTab = btn.dataset.tab;
       renderActiveTab();
     });
 
+    updateAdminUI();
     initPortal();
   </script>
 </body>
