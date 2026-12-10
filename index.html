@@ -1,60 +1,364 @@
-const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // sb_publishable_... ഇടുക
-
-async function fetchTable(tableName) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}?select=*`, {
-    headers: {
-      "apikey": SUPABASE_PUBLISHABLE_KEY,
-      "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOMENTS YSS — Financial Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
     }
-  });
-  if (!res.ok) {
-    throw new Error(`Failed to load ${tableName}: ${res.status}`);
-  }
-  return await res.json();
-}
-
-async function loadAllPortalData() {
-  const [
-    members,
-    personalLoans,
-    personalLoan2,
-    onamLoans,
-    onamMonthly,
-    tripLoans,
-    chittyFund,
-    marriageAdvance,
-    updatesReports
-  ] = await Promise.all([
-    fetchTable("members"),
-    fetchTable("personal_loans"),
-    fetchTable("personal_loan_2"),
-    fetchTable("onam_loans"),
-    fetchTable("onam_monthly"),
-    fetchTable("trip_loans"),
-    fetchTable("chitty_fund"),
-    fetchTable("marriage_advance"),
-    fetchTable("updates_reports")
-  ]);
-
-  const totalSavings = members.reduce((sum, r) => sum + Number(r.saving || 0), 0);
-  const totalChitty = chittyFund.reduce((sum, r) => sum + Number(r.amount_paid || 0), 0);
-  const totalOnamMonthly = onamMonthly.reduce((sum, r) => sum + Number(r.total_paid || 0), 0);
-
-  return {
-    members,
-    personalLoans,
-    personalLoan2,
-    onamLoans,
-    onamMonthly,
-    tripLoans,
-    chittyFund,
-    marriageAdvance,
-    updatesReports,
-    totals: {
-      totalSavings,
-      totalChitty,
-      totalOnamMonthly
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
-  };
-}
+    h1 { font-size: 1.35rem; color: var(--accent); }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .btn {
+      background: var(--accent); color: #062033; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { opacity: 0.9; }
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .card-title { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .card-val { font-size: 1.25rem; font-weight: 700; color: var(--accent-2); }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #062033; font-weight: 700; border-color: var(--accent); }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px;
+    }
+    select, input {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap;
+    }
+    th { background: var(--card-2); color: var(--accent); position: sticky; top: 0; }
+    .status { padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; background: #1e3a5f; color: #7dd3fc; }
+    .msg { padding: 14px; color: var(--muted); }
+    .err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>MOMENTS YSS — Financial Portal</h1>
+        <div class="sub" id="statusText">Supabase ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</div>
+      </div>
+      <button class="btn" onclick="initPortal()">Refresh Data</button>
+    </header>
+
+    <section class="cards" id="summaryCards"></section>
+
+    <nav class="tabs" id="tabsBar">
+      <button class="tab-btn active" data-tab="members">Members & Savings</button>
+      <button class="tab-btn" data-tab="personal_loans">Personal Loan</button>
+      <button class="tab-btn" data-tab="personal_loan_2">Personal Loan 2.0</button>
+      <button class="tab-btn" data-tab="onam_loans">Onam Loan</button>
+      <button class="tab-btn" data-tab="onam_monthly">Onam Monthly</button>
+      <button class="tab-btn" data-tab="trip_loans">Trip Loan</button>
+      <button class="tab-btn" data-tab="chitty_fund">Chitty Fund</button>
+      <button class="tab-btn" data-tab="marriage_advance">Marriage Advance</button>
+      <button class="tab-btn" data-tab="updates_reports">Updates & Reports</button>
+    </nav>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div id="filterControls" style="display:flex; flex-wrap:wrap; gap:10px;">
+          <select id="memberFilter" onchange="renderActiveTab()">
+            <option value="">എല്ലാ മെമ്പർമാരും</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="തിരയുക..." oninput="renderActiveTab()" />
+        </div>
+        <div class="sub" id="rowCount"></div>
+      </div>
+      <div class="table-wrap" id="tableContainer">
+        <div class="msg">ഡാറ്റ കാത്തിരിക്കുന്നു...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // sb_publishable_... ഇടുക
+
+    let portalData = {
+      members: [],
+      personal_loans: [],
+      personal_loan_2: [],
+      onam_loans: [],
+      onam_monthly: [],
+      trip_loans: [],
+      chitty_fund: [],
+      marriage_advance: [],
+      updates_reports: []
+    };
+    let activeTab = "members";
+
+    function num(v) {
+      const n = Number(String(v ?? 0).replace(/[₹,\s]/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function fmt(v) {
+      return "₹" + num(v).toLocaleString("en-IN");
+    }
+
+    async function fetchTable(tableName) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${tableName}?select=*`, {
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`${tableName} (${res.status}): ${errText}`);
+      }
+      return await res.json();
+    }
+
+    async function initPortal() {
+      const statusEl = document.getElementById("statusText");
+      const tableEl = document.getElementById("tableContainer");
+      statusEl.textContent = "Supabase-ൽ നിന്ന് ഡാറ്റ എടുക്കുന്നു...";
+      tableEl.innerHTML = `<div class="msg">ലോഡ് ചെയ്യുന്നു...</div>`;
+
+      try {
+        const tables = Object.keys(portalData);
+        const results = await Promise.all(tables.map((t) => fetchTable(t)));
+        tables.forEach((t, idx) => {
+          portalData[t] = Array.isArray(results[idx]) ? results[idx] : [];
+        });
+
+        populateMemberFilter();
+        renderSummaryCards();
+        renderActiveTab();
+        statusEl.textContent = "Supabase-മായി കണക്ട് ചെയ്തു (Live)";
+      } catch (err) {
+        console.error(err);
+        statusEl.innerHTML = `<span class="err">ഡാറ്റ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല</span>`;
+        tableEl.innerHTML = `<div class="msg err">Error: ${err.message}<br>Supabase URL, Publishable Key, RLS policy എന്നിവ പരിശോധിക്കുക.</div>`;
+      }
+    }
+
+    function populateMemberFilter() {
+      const sel = document.getElementById("memberFilter");
+      const current = sel.value;
+      const names = new Set();
+
+      portalData.members.forEach((m) => m.name && names.add(m.name.trim()));
+      portalData.personal_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      portalData.personal_loan_2.forEach((r) => r.sheet_name && names.add(r.sheet_name.trim()));
+      portalData.onam_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      portalData.onam_monthly.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      portalData.trip_loans.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      portalData.chitty_fund.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+      portalData.marriage_advance.forEach((r) => r.member_name && names.add(r.member_name.trim()));
+
+      const sorted = Array.from(names).sort((a, b) => a.localeCompare(b));
+      sel.innerHTML = `<option value="">എല്ലാ മെമ്പർമാരും</option>` +
+        sorted.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      if (sorted.includes(current)) sel.value = current;
+    }
+
+    function sumField(rows, field) {
+      return rows.reduce((acc, r) => acc + num(r[field]), 0);
+    }
+
+    function getPl2Balance(rows) {
+      // ഓരോ sheet_name / loan_id-യുടെയും അവസാനത്തെ final_balance അല്ലെങ്കിൽ balance കൂട്ടുന്നു
+      const map = new Map();
+      rows.forEach((r) => {
+        const key = `${r.sheet_name || ""}__${r.loan_id || ""}`;
+        map.set(key, num(r.final_balance ?? r.balance));
+      });
+      let total = 0;
+      map.forEach((val) => { total += val; });
+      return total;
+    }
+
+    function renderSummaryCards() {
+      const totalSavings = sumField(portalData.members, "saving");
+      const totalChitty = sumField(portalData.chitty_fund, "amount_paid");
+      const totalOnamMonthly = sumField(portalData.onam_monthly, "total_paid");
+      const pl1Balance = sumField(portalData.personal_loans, "balance");
+      const pl2Balance = getPl2Balance(portalData.personal_loan_2);
+      const onamLoanBal = sumField(portalData.onam_loans, "balance");
+      const tripLoanBal = sumField(portalData.trip_loans, "balance");
+      const marriageBal = portalData.marriage_advance.reduce(
+        (acc, r) => acc + Math.max(0, num(r.total_payable) - num(r.total_paid)),
+        0
+      );
+
+      const cards = [
+        { title: "Total Savings", val: fmt(totalSavings) },
+        { title: "Chitty Fund Total", val: fmt(totalChitty) },
+        { title: "Onam Monthly Total", val: fmt(totalOnamMonthly) },
+        { title: "Personal Loan Balance", val: fmt(pl1Balance) },
+        { title: "Personal Loan 2.0 Balance", val: fmt(pl2Balance) },
+        { title: "Onam / Trip / Marriage Bal", val: fmt(onamLoanBal + tripLoanBal + marriageBal) }
+      ];
+
+      document.getElementById("summaryCards").innerHTML = cards
+        .map((c) => `<div class="card"><div class="card-title">${c.title}</div><div class="card-val">${c.val}</div></div>`)
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function matchesMemberAndSearch(row, memberVal, searchVal) {
+      const memberName = String(row.member_name || row.name || row.sheet_name || "").trim();
+      if (memberVal && memberName !== memberVal) return false;
+      if (!searchVal) return true;
+      return JSON.stringify(row).toLowerCase().includes(searchVal);
+    }
+
+    function buildTable(headers, rows) {
+      if (!rows.length) {
+        return `<div class="msg">ഡാറ്റ ലഭ്യമല്ല.</div>`;
+      }
+      const thead = `<thead><tr>${headers.map((h) => `<th>${h.label}</th>`).join("")}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r) => {
+        const tds = headers.map((h) => {
+          const raw = h.render ? h.render(r) : r[h.key];
+          return `<td>${raw ?? ""}</td>`;
+        }).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("")}</tbody>`;
+      return `<table>${thead}${tbody}</table>`;
+    }
+
+    function renderActiveTab() {
+      const memberVal = document.getElementById("memberFilter").value.trim();
+      const searchVal = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = (portalData[activeTab] || []).filter((r) => matchesMemberAndSearch(r, memberVal, searchVal));
+
+      document.getElementById("rowCount").textContent = `${rows.length} records`;
+
+      const configs = {
+        members: [
+          { label: "ID", render: (r) => escapeHtml(r.id) },
+          { label: "Name", render: (r) => escapeHtml(r.name) },
+          { label: "Savings", render: (r) => fmt(r.saving) },
+          { label: "Photo", render: (r) => r.photo ? `<a href="${escapeHtml(r.photo)}" target="_blank" style="color:#38bdf8">Link</a>` : "-" }
+        ],
+        personal_loans: [
+          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
+          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Amount", render: (r) => fmt(r.amount) },
+          { label: "Repaid", render: (r) => fmt(r.repaid) },
+          { label: "Balance", render: (r) => fmt(r.balance) },
+          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
+        ],
+        personal_loan_2: [
+          { label: "Member / Sheet", render: (r) => escapeHtml(r.sheet_name) },
+          { label: "Date", render: (r) => escapeHtml(r.tx_date) },
+          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
+          { label: "Type", render: (r) => escapeHtml(r.trans_type) },
+          { label: "Paid", render: (r) => fmt(r.paid_amount) },
+          { label: "Total Paid", render: (r) => fmt(r.total_paid) },
+          { label: "Final Balance", render: (r) => fmt(r.final_balance) },
+          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
+        ],
+        onam_loans: [
+          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
+          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Amount", render: (r) => fmt(r.amount) },
+          { label: "Repaid", render: (r) => fmt(r.repaid) },
+          { label: "Balance", render: (r) => fmt(r.balance) },
+          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
+        ],
+        onam_monthly: [
+          { label: "ID", render: (r) => escapeHtml(r.member_id) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Months", render: (r) => escapeHtml(r.total_months) },
+          { label: "Fine", render: (r) => fmt(r.fine) },
+          { label: "Total Paid", render: (r) => fmt(r.total_paid) }
+        ],
+        trip_loans: [
+          { label: "Date", render: (r) => escapeHtml(r.loan_date) },
+          { label: "Loan ID", render: (r) => escapeHtml(r.loan_id) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Amount", render: (r) => fmt(r.amount) },
+          { label: "Repaid", render: (r) => fmt(r.repaid) },
+          { label: "Balance", render: (r) => fmt(r.balance) },
+          { label: "Status", render: (r) => `<span class="status">${escapeHtml(r.status)}</span>` }
+        ],
+        chitty_fund: [
+          { label: "ID", render: (r) => escapeHtml(r.member_id) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Installment", render: (r) => escapeHtml(r.installment) },
+          { label: "Amount Paid", render: (r) => fmt(r.amount_paid) },
+          { label: "Remarks", render: (r) => escapeHtml(r.remarks) }
+        ],
+        marriage_advance: [
+          { label: "Sl No", render: (r) => escapeHtml(r.sl_no) },
+          { label: "Member", render: (r) => escapeHtml(r.member_name) },
+          { label: "Amount", render: (r) => fmt(r.amount) },
+          { label: "Trans Date", render: (r) => escapeHtml(r.trans_date) },
+          { label: "Due Date", render: (r) => escapeHtml(r.due_date) },
+          { label: "Payable", render: (r) => fmt(r.total_payable) },
+          { label: "Paid", render: (r) => fmt(r.total_paid) }
+        ],
+        updates_reports: [
+          { label: "Date", render: (r) => escapeHtml(r.update_date) },
+          { label: "Title", render: (r) => escapeHtml(r.title) },
+          { label: "Budget Link", render: (r) => r.budget_details_link ? `<a href="${escapeHtml(r.budget_details_link)}" target="_blank" style="color:#38bdf8">Open</a>` : "-" },
+          { label: "Media Link", render: (r) => r.media_link ? `<a href="${escapeHtml(r.media_link)}" target="_blank" style="color:#38bdf8">Open</a>` : "-" }
+        ]
+      };
+
+      document.getElementById("tableContainer").innerHTML = buildTable(configs[activeTab] || [], rows);
+    }
+
+    document.getElementById("tabsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderActiveTab();
+    });
+
+    initPortal();
+  </script>
+</body>
+</html>
