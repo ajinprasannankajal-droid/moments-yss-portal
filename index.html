@@ -1,732 +1,1466 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOMENTS YSS — Modern Financial Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOMENTS YSS | Financial Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070d19;
-      --surface: #0f172a;
-      --surface-2: #162238;
-      --surface-3: #1e2d4a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --sky: #38bdf8;
-      --emerald: #22c55e;
-      --amber: #f59e0b;
-      --rose: #fb7185;
-      --violet: #a78bfa;
+      --sidebar-bg: #0f172a;
+      --sidebar-hover: #1e293b;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --bg-main: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; }
-    body {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.12), transparent 34%),
-        var(--bg);
-      color: var(--text);
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    html, body { height: 100%; width: 100%; background: var(--bg-main); color: var(--text-dark); }
+
+    /* APP LAYOUT (Light Mode + Left Sidebar like momentsyss.pages.dev) */
+    .app-layout {
+      display: flex;
       min-height: 100vh;
-      padding: 20px 14px 48px;
+      width: 100%;
     }
 
-    .app { max-width: 1280px; margin: 0 auto; }
-    .hidden { display: none !important; }
-
-    /* Top Nav */
-    .topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 14px; padding: 16px 20px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); margin-bottom: 20px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--sky), var(--emerald));
-      display: grid; place-items: center; font-weight: 800; color: #04101f; font-size: 1.05rem;
-    }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
-    .brand p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-size: 0.86rem;
-      font-weight: 700; cursor: pointer; transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, var(--sky), #0ea5e9); color: #041525; }
-    .btn-success { background: linear-gradient(135deg, var(--emerald), #16a34a); color: #052312; }
-    .btn-ghost {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600;
-    }
-    .btn-ghost:hover { border-color: var(--sky); }
-    .btn-danger {
-      background: rgba(251, 113, 133, 0.14); color: var(--rose);
-      border: 1px solid rgba(251, 113, 133, 0.35); padding: 5px 9px; font-size: 0.78rem; border-radius: 7px; cursor: pointer;
-    }
-    .btn-edit {
-      background: rgba(56, 189, 248, 0.16); color: var(--sky);
-      border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 9px; font-size: 0.78rem; border-radius: 7px; cursor: pointer;
-    }
-    .pill-admin {
-      background: rgba(34, 197, 94, 0.15); color: var(--emerald);
-      border: 1px solid rgba(34, 197, 94, 0.35); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    .sidebar {
+      width: 245px;
+      background: var(--sidebar-bg);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      overflow-y: auto;
     }
 
-    /* Hero Summary Cards */
-    .hero-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px; margin-bottom: 14px;
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 8px 18px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
     }
-    .hero-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px 20px; position: relative; overflow: hidden;
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .hero-card::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
-    }
-    .hero-card.savings::before { background: linear-gradient(90deg, var(--emerald), #34d399); }
-    .hero-card.fund::before { background: linear-gradient(90deg, var(--sky), var(--violet)); }
-    .hero-card.loan::before { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.3px; color: #ffffff; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
 
-    .hero-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .hero-val { font-size: 1.75rem; font-weight: 800; margin: 6px 0 10px; letter-spacing: -0.02em; }
-    .hero-card.savings .hero-val { color: #4ade80; }
-    .hero-card.fund .hero-val { color: var(--sky); }
-    .hero-card.loan .hero-val { color: #fbbf24; }
-    .hero-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .nav-list li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .nav-list li:hover { background: var(--sidebar-hover); color: #ffffff; }
+    .nav-list li.active-nav {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
 
-    /* Sub Breakdown Cards */
-    .sub-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px; margin-bottom: 20px;
+    .sidebar-footer {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .admin-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .admin-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .admin-btn.logged-in { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .updated-text { font-size: 11px; color: #64748b; text-align: center; }
+
+    /* MAIN CONTENT */
+    .main-area {
+      margin-left: 245px;
+      flex: 1;
+      padding: 24px 28px;
+      width: calc(100% - 245px);
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .top-header h1 { font-size: 1.45rem; font-weight: 800; color: var(--text-dark); letter-spacing: -0.3px; }
+    .top-header p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
+
+    .btn-sync, .btn-print {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: all 0.15s;
+    }
+    .btn-sync:hover, .btn-print:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* OVERVIEW CARDS */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-fund-card {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #a7f3d0; }
+    .hero-amount { font-size: 2rem; font-weight: 800; margin: 6px 0 8px 0; letter-spacing: -0.5px; }
+    .hero-breakup { font-size: 11.5px; color: #ecfdf5; line-height: 1.5; }
+    .hero-deduction { font-size: 11.5px; color: #fde68a; margin-top: 3px; font-weight: 600; }
+    .hero-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .stat-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); }
+    .stat-value { font-size: 1.85rem; font-weight: 800; margin: 6px 0 4px 0; }
+    .stat-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* SECONDARY FUND & LOAN BALANCE STRIP */
+    .sub-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
     }
     .mini-card {
-      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .mini-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
-    .mini-val { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .mini-card span { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+    .mini-card strong { font-size: 14.5px; font-weight: 800; color: var(--text-dark); }
 
-    /* Member Spotlight Card */
-    .spotlight {
-      background: linear-gradient(135deg, rgba(22, 34, 56, 0.95), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 18px;
-      padding: 18px 20px; margin-bottom: 20px;
+    /* DIRECTORY / TABLE CARD */
+    .section-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
     }
-    .spotlight-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 14px;
+    .section-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
-    .spotlight-title { font-size: 1.05rem; font-weight: 700; color: var(--sky); }
-    .spotlight-kpis {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
-    }
-    .kpi {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
-    }
-    .kpi span { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 3px; }
-    .kpi strong { font-size: 1rem; color: var(--text); }
+    .section-card-header h2 { font-size: 1rem; font-weight: 800; color: var(--text-dark); }
 
-    /* Tabs */
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
-      scrollbar-width: thin;
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
     }
-    .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 11px; cursor: pointer; font-size: 0.84rem;
-      font-weight: 600; white-space: nowrap; transition: all 0.15s ease;
-    }
-    .tab-btn:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.45); }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--sky), #0284c7);
-      color: #041322; border-color: transparent; font-weight: 800;
-    }
+    .search-input:focus { border-color: var(--accent); background: #ffffff; }
 
-    /* Data Workspace */
-    .workspace {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px;
-    }
-    .toolbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 14px;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
-    select, input {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 9px 12px; font-size: 0.86rem; outline: none;
-    }
-    select:focus, input:focus { border-color: var(--sky); }
-    input.search-box { min-width: 210px; flex: 1; max-width: 320px; }
-
-    .table-wrap {
-      overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); max-height: 520px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td {
-      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-      text-align: left; white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; }
     th {
-      background: var(--surface-2); color: var(--sky); font-weight: 700;
-      position: sticky; top: 0; z-index: 1; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
     }
-    tr:hover td { background: rgba(56, 189, 248, 0.04); }
-    .empty-state { padding: 28px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-    .err-text { color: var(--rose); }
+    td {
+      padding: 12px;
+      font-size: 13px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-dark);
+    }
+    tr:hover td { background: #f8fafc; }
 
-    /* Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    .member-cell { display: flex; align-items: center; gap: 11px; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
     }
-    .modal {
-      width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
     }
-    .modal h2 { font-size: 1.15rem; margin-bottom: 6px; color: var(--sky); }
-    .field { margin-top: 11px; }
-    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .field input { width: 100%; }
-    .modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .badge-active { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-closed { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--sidebar-bg); color: #ffffff; border-color: var(--sidebar-bg); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .modal-body { padding: 18px; }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .action-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    .action-btn.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+
+    /* MOBILE TOP BAR */
+    .mobile-bar {
+      display: none;
+      background: var(--sidebar-bg);
+      color: #ffffff;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    @media (max-width: 1080px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .sub-metrics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .mobile-bar { display: flex; }
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-left: 0; width: 100%; padding: 16px; }
+      .sub-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* CLEAN PRINT STYLING */
+    @media print {
+      .sidebar, .mobile-bar, .header-actions, .filter-tabs, .search-input, .action-col, .no-print {
+        display: none !important;
+      }
+      body, .app-layout, .main-area {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      .hero-fund-card {
+        background: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .hero-label, .hero-breakup, .hero-deduction, .hero-pill {
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      .section-card, .stat-card, .mini-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      th { background: #f1f5f9 !important; color: #0f172a !important; }
+      td, th { padding: 7px 8px !important; font-size: 11px !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo">YSS</div>
+
+  <div class="mobile-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="brand-badge" style="width:30px;height:30px;font-size:14px;">M</div>
+      <strong style="font-size:14px;">MOMENTS YSS</strong>
+    </div>
+    <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="background:#1e293b;color:#fff;border:none;padding:6px 11px;border-radius:8px;font-weight:700;">☰ Menu</button>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="brand-header">
+          <div class="brand-badge">M</div>
+          <div>
+            <div class="brand-title">MOMENTS YSS</div>
+            <div class="brand-sub">Swasrayam Ledger</div>
+          </div>
+        </div>
+
+        <ul class="nav-list" id="navList">
+          <li class="active-nav" data-page="dashboard" onclick="switchTab('dashboard', this)">📊 Dashboard & Members</li>
+          <li data-page="personal" onclick="switchTab('personal', this)">💳 Personal Loan</li>
+          <li data-page="personal2" onclick="switchTab('personal2', this)">💎 Personal Loan 2.0</li>
+          <li data-page="onam" onclick="switchTab('onam', this)">💰 Onam Fund Loan</li>
+          <li data-page="onamMonthly" onclick="switchTab('onamMonthly', this)">📅 Onam Fund Monthly</li>
+          <li data-page="trip" onclick="switchTab('trip', this)">✈️ Trip Fund Loan</li>
+          <li data-page="chitty" onclick="switchTab('chitty', this)">🏦 Chitty Fund 200</li>
+          <li data-page="marriageAdvance" onclick="switchTab('marriageAdvance', this)">💍 Marriage Advance</li>
+          <li data-page="updates" onclick="switchTab('updates', this)">📢 Updates & Reports</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="admin-btn" id="adminToggleBtn" onclick="openAdminModal()">🛡️ Admin Login</button>
+        <div class="updated-text" id="lastSyncText">Supabase Live</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="top-header">
         <div>
-          <h1>MOMENTS YSS</h1>
-          <p id="statusLine">Supabase ഡാറ്റ ലോഡ് ചെയ്യുന്നു...</p>
+          <h1 id="pageHeading">Financial Overview</h1>
+          <p id="pageSubheading">Real-time group savings, active loans, and fund distribution</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill"><span class="status-dot"></span><span id="connStatus">Supabase Live Connected</span></div>
+          <button class="btn-sync" onclick="loadAllData(true)">🔄 Sync Data</button>
+          <button class="btn-print" onclick="window.print()">🖨️ Print / PDF</button>
+          <button class="btn-primary no-print" id="addRecordBtn" style="display:none;" onclick="openCrudModal()">+ Add New</button>
         </div>
       </div>
-      <div class="nav-actions">
-        <span id="adminBadge" class="pill-admin hidden">Admin Active</span>
-        <button class="btn btn-success hidden" id="addEntryBtn" onclick="openFormModal('add')">+ Add Entry</button>
-        <button class="btn btn-ghost" onclick="loadAllData()">Refresh</button>
-        <button class="btn btn-primary" id="openLoginBtn" onclick="openLoginModal()">Admin Login</button>
-        <button class="btn btn-ghost hidden" id="logoutBtn" onclick="logoutAdmin()">Logout</button>
-      </div>
-    </header>
 
-    <!-- 3 MAIN SUMMARY CARDS -->
-    <section class="hero-grid">
-      <div class="hero-card savings">
-        <div class="hero-label">TOTAL SAVINGS</div>
-        <div class="hero-val" id="heroSavings">₹0</div>
-        <div class="hero-meta" id="heroSavingsMeta">22 Members</div>
-      </div>
+      <!-- DASHBOARD VIEW -->
+      <div id="dashboardView">
+        <div class="overview-grid">
+          <div class="hero-fund-card">
+            <div>
+              <div class="hero-label">AVAILABLE TOTAL FUND</div>
+              <div class="hero-amount" id="availableTotalFund">₹0</div>
+              <div class="hero-breakup" id="fundBreakupText">Loading savings & profits...</div>
+              <div class="hero-deduction" id="fundDeductionText">Loading active loan deductions...</div>
+            </div>
+            <div class="hero-pills">
+              <div class="hero-pill" id="tripFundPill">Trip Fund Available: ₹0</div>
+              <div class="hero-pill" id="onamFundPill">Onam Fund Bal: ₹0</div>
+            </div>
+          </div>
 
-      <div class="hero-card fund">
-        <div class="hero-label">TOTAL FUND (CHITTY + ONAM MONTHLY)</div>
-        <div class="hero-val" id="heroFund">₹0</div>
-        <div class="hero-meta" id="heroFundMeta">Chitty: ₹0 • Onam Monthly: ₹0</div>
-      </div>
+          <div class="stat-card">
+            <div class="stat-label">TOTAL WEEKLY SAVINGS</div>
+            <div class="stat-value" style="color:#059669;" id="totalWeeklySavings">₹0</div>
+            <div class="stat-sub">Cumulative member deposits across all weeks</div>
+          </div>
 
-      <div class="hero-card loan">
-        <div class="hero-label">TOTAL LOAN BALANCE</div>
-        <div class="hero-val" id="heroLoanBal">₹0</div>
-        <div class="hero-meta" id="heroLoanMeta">ബാക്കിയുള്ള ആകെ ലോൺ / അഡ്വാൻസ് തുക</div>
-      </div>
-    </section>
-
-    <!-- LOAN & FUND BREAKDOWN -->
-    <section class="sub-grid">
-      <div class="mini-card">
-        <div class="mini-label">Chitty Fund (200)</div>
-        <div class="mini-val" id="subChitty">₹0</div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-label">Onam Monthly (1000)</div>
-        <div class="mini-val" id="subOnamMonthly">₹0</div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-label">Personal Loan Bal</div>
-        <div class="mini-val" id="subPL1">₹0</div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-label">Personal Loan 2.0 Bal</div>
-        <div class="mini-val" id="subPL2">₹0</div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-label">Onam Loan Bal</div>
-        <div class="mini-val" id="subOnamLoan">₹0</div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-label">Trip & Marriage Bal</div>
-        <div class="mini-val" id="subTripMarriage">₹0</div>
-      </div>
-    </section>
-
-    <!-- MEMBER PROFILE SPOTLIGHT -->
-    <section class="spotlight">
-      <div class="spotlight-head">
-        <div class="spotlight-title" id="spotlightTitle">Member Financial Profile</div>
-        <select id="memberProfileSelect" onchange="renderMemberProfile()">
-          <option value="">-- മെമ്പറെ തിരഞ്ഞെടുക്കുക --</option>
-        </select>
-      </div>
-      <div class="spotlight-kpis" id="spotlightKpis">
-        <div class="kpi"><span>Savings</span><strong id="mpSaving">₹0</strong></div>
-        <div class="kpi"><span>Chitty Fund</span><strong id="mpChitty">₹0</strong></div>
-        <div class="kpi"><span>Onam Monthly</span><strong id="mpOnamM">₹0</strong></div>
-        <div class="kpi"><span>Total Loan Taken</span><strong id="mpLoanTaken">₹0</strong></div>
-        <div class="kpi"><span>Total Repaid</span><strong id="mpLoanPaid">₹0</strong></div>
-        <div class="kpi"><span>Final Loan Balance</span><strong id="mpLoanBal" style="color:#fbbf24;">₹0</strong></div>
-      </div>
-    </section>
-
-    <!-- TABS -->
-    <nav class="tabs" id="tabsNav">
-      <button class="tab-btn active" data-tab="members">Members & Savings</button>
-      <button class="tab-btn" data-tab="personal_loans">Personal Loan</button>
-      <button class="tab-btn" data-tab="personal_loan_2">Personal Loan 2.0</button>
-      <button class="tab-btn" data-tab="onam_loans">Onam Loan</button>
-      <button class="tab-btn" data-tab="onam_monthly">Onam Monthly</button>
-      <button class="tab-btn" data-tab="trip_loans">Trip Loan</button>
-      <button class="tab-btn" data-tab="chitty_fund">Chitty Fund</button>
-      <button class="tab-btn" data-tab="marriage_advance">Marriage Advance</button>
-      <button class="tab-btn" data-tab="updates_reports">Updates & Reports</button>
-    </nav>
-
-    <!-- TABLE WORKSPACE -->
-    <section class="workspace">
-      <div class="toolbar">
-        <div class="filters">
-          <select id="memberFilter" onchange="renderTable()">
-            <option value="">എല്ലാ മെമ്പർമാരും</option>
-          </select>
-          <input type="text" id="searchInput" class="search-box" placeholder="പേര്, ലോൺ ID, വിവരങ്ങൾ തിരയുക..." oninput="renderTable()" />
+          <div class="stat-card">
+            <div class="stat-label">ACTIVE GROUP MEMBERS</div>
+            <div class="stat-value" style="color:#2563eb;" id="activeMembersCount">0</div>
+            <div class="stat-sub">Tap any member below for complete portfolio</div>
+          </div>
         </div>
-        <span class="brand p" id="countLabel" style="margin:0;">0 rows</span>
+
+        <div class="sub-metrics-grid">
+          <div class="mini-card"><span>Chitty Fund (200)</span><strong id="miniChitty">₹0</strong></div>
+          <div class="mini-card"><span>Onam Monthly (1000)</span><strong id="miniOnamMonthly">₹0</strong></div>
+          <div class="mini-card"><span>Personal Loan Bal</span><strong style="color:#dc2626;" id="miniPL1">₹0</strong></div>
+          <div class="mini-card"><span>Personal Loan 2.0 Bal</span><strong style="color:#dc2626;" id="miniPL2">₹0</strong></div>
+          <div class="mini-card"><span>Onam Loan Bal</span><strong style="color:#dc2626;" id="miniOnamLoan">₹0</strong></div>
+          <div class="mini-card"><span>Trip & Marriage Bal</span><strong style="color:#dc2626;" id="miniTripMarriage">₹0</strong></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-header">
+            <h2>👥 Member Directory & Savings</h2>
+            <input type="text" class="search-input" id="memberSearchInput" onkeyup="renderMembersTable()" placeholder="Search member name or ID...">
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:90px;">ID</th>
+                  <th>MEMBER NAME</th>
+                  <th style="text-align:right;">WEEKLY SAVINGS</th>
+                  <th class="action-col" id="memberAdminCol" style="display:none;text-align:right;width:130px;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody">
+                <tr><td colspan="4" style="text-align:center;padding:24px;color:#64748b;">Loading members from Supabase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      <div class="table-wrap" id="tableWrap">
-        <div class="empty-state">ലോഡ് ചെയ്യുന്നു...</div>
-      </div>
-    </section>
+
+      <!-- SUB PAGES VIEW -->
+      <div id="subPageView" style="display:none;"></div>
+    </main>
   </div>
 
-  <!-- ADMIN LOGIN MODAL -->
-  <div id="loginModal" class="modal-bg hidden">
-    <div class="modal">
-      <h2>Admin Login</h2>
-      <p style="font-size:0.82rem; color:var(--muted);">Supabase Auth ഇമെയിൽ & പാസ്‌വേഡ് നൽകുക.</p>
-      <div class="field">
-        <label>Email</label>
-        <input type="email" id="loginEmail" placeholder="ajinprasannankajal@gmail.com" />
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input type="password" id="loginPassword" placeholder="Password" />
-      </div>
-      <div id="loginError" class="err-text" style="font-size:0.82rem; margin-top:8px; min-height:18px;"></div>
-      <div class="modal-btns">
-        <button class="btn btn-ghost" onclick="closeLoginModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="doAdminLogin()">Login</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADD / EDIT MODAL -->
-  <div id="formModal" class="modal-bg hidden">
-    <div class="modal">
-      <h2 id="formModalTitle">Entry</h2>
-      <div id="formFieldsContainer"></div>
-      <div id="formError" class="err-text" style="font-size:0.82rem; margin-top:8px; min-height:18px;"></div>
-      <div class="modal-btns">
-        <button class="btn btn-ghost" onclick="closeFormModal()">Cancel</button>
-        <button class="btn btn-success" onclick="submitForm()">Save</button>
-      </div>
-    </div>
-  </div>
+  <div id="modalRoot"></div>
 
   <script>
+    // =========================================================
+    // SUPABASE CONFIGURATION (Publishable Key Only)
+    // =========================================================
     const SUPABASE_URL = "https://txveytybpihnorpdzgsv.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_c-sp9BqgKtBSvmMO3CpxGA_JrEA3cRv"; // sb_publishable_... ഇടുക
+    const SUPABASE_PUBLISHABLE_KEY = "YOUR_SB_PUBLISHABLE_KEY"; // Replace with your sb_publishable_... key
+    const ADMIN_PASSCODE = "1234";
 
-    const SCHEMAS = {
-      members: { pk: "id", cols: ["id", "name", "saving", "photo"], editable: ["id", "name", "saving", "photo"] },
-      personal_loans: { pk: "id", cols: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "status"], editable: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
-      personal_loan_2: { pk: "id", cols: ["sheet_name", "tx_date", "loan_id", "trans_type", "paid_amount", "loan_amount", "total_paid", "final_balance", "status"], editable: ["sheet_name", "tx_date", "loan_id", "trans_type", "paid_amount", "loan_amount", "months_passed", "total_interest_due", "interest_paid", "total_payable", "total_paid", "fine", "principal_paid", "final_balance", "closing_date", "status", "as_of_date"] },
-      onam_loans: { pk: "id", cols: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "total_payable", "repaid", "fine", "balance", "status"], editable: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
-      onam_monthly: { pk: "member_id", cols: ["member_id", "member_name", "total_months", "total_paid", "fine"], editable: ["member_id", "member_name", "fine", "total_paid", "total_months"] },
-      trip_loans: { pk: "id", cols: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "total_payable", "repaid", "fine", "balance", "status"], editable: ["loan_date", "loan_id", "member_name", "amount", "months", "interest_due", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"] },
-      chitty_fund: { pk: "member_id", cols: ["member_id", "member_name", "installment", "amount_paid", "remarks"], editable: ["member_id", "member_name", "installment", "amount_paid", "remarks"] },
-      marriage_advance: { pk: "id", cols: ["sl_no", "member_name", "amount", "trans_date", "fine", "total_payable", "total_paid"], editable: ["sl_no", "member_name", "amount", "trans_date", "due_date", "closing_date", "fine", "total_payable", "total_paid", "as_of_date"] },
-      updates_reports: { pk: "id", cols: ["update_date", "title", "budget_details_link", "media_link"], editable: ["update_date", "title", "budget_details_link", "media_link"] }
+    const TRIP_CAPITAL = 120800;
+    const ONAM_OPENING_BONUS = 1250;
+    const MEMBER_COUNT_FOR_ONAM_SHARE = 22;
+
+    let isAdmin = localStorage.getItem("moments_yss_admin") === "true";
+    let currentTab = "dashboard";
+    let currentStatusFilter = "all";
+
+    let DB = {
+      members: [],
+      personal_loans: [],
+      personal_loan_2: [],
+      onam_loans: [],
+      onam_monthly: [],
+      trip_loans: [],
+      chitty_fund: [],
+      marriage_advance: [],
+      updates_reports: []
     };
 
-    let db = Object.fromEntries(Object.keys(SCHEMAS).map(k => [k, []]));
-    let activeTab = "members";
-    let session = JSON.parse(localStorage.getItem("moments_yss_session") || "null");
-    let modalState = { mode: "add", row: null };
+    const TABLE_SCHEMAS = {
+      members: ["id", "name", "saving", "photo"],
+      personal_loans: ["loan_date", "loan_id", "name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"],
+      personal_loan_2: ["sheet_name", "tx_date", "loan_id", "trans_type", "paid_amount", "loan_amount", "months_passed", "total_interest_due", "interest_paid", "total_payable", "total_paid", "fine", "principal_paid", "final_balance", "closing_date", "status", "as_of_date"],
+      onam_loans: ["loan_date", "loan_id", "name", "amount", "months", "interest_due", "interest_paid", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"],
+      onam_monthly: ["member_id", "name", "fine", "total_paid", "total_months"],
+      trip_loans: ["loan_date", "loan_id", "name", "amount", "months", "interest_due", "total_payable", "repaid", "fine", "balance", "closing_date", "status", "as_of_date"],
+      chitty_fund: ["member_id", "name", "installment", "amount_paid", "remarks"],
+      marriage_advance: ["sl_no", "name", "amount", "trans_date", "due_date", "closing_date", "fine", "total_payable", "total_paid", "as_of_date"],
+      updates_reports: ["update_date", "title", "budget_details_link", "media_link"]
+    };
 
-    const isAdmin = () => Boolean(session?.access_token);
-    const bearer = () => session?.access_token || SUPABASE_PUBLISHABLE_KEY;
+    const TAB_TO_TABLE = {
+      dashboard: "members",
+      personal: "personal_loans",
+      personal2: "personal_loan_2",
+      onam: "onam_loans",
+      onamMonthly: "onam_monthly",
+      trip: "trip_loans",
+      chitty: "chitty_fund",
+      marriageAdvance: "marriage_advance",
+      updates: "updates_reports"
+    };
 
-    function n(v) {
-      const parsed = Number(String(v ?? 0).replace(/[₹,\s]/g, ""));
-      return Number.isFinite(parsed) ? parsed : 0;
+    function num(v) {
+      if (v === null || v === undefined || v === "") return 0;
+      const cleaned = String(v).replace(/[₹,\s]/g, "");
+      const n = Number(cleaned);
+      return isNaN(n) ? 0 : n;
     }
 
-    function inr(v) {
-      return "₹" + n(v).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    function fmt(v) {
+      return "₹" + Math.round(num(v)).toLocaleString("en-IN");
     }
 
-    function esc(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function norm(v) {
+      return String(v || "").trim().toLowerCase();
     }
 
-    function syncAuthButtons() {
-      document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin());
-      document.getElementById("addEntryBtn").classList.toggle("hidden", !isAdmin());
-      document.getElementById("openLoginBtn").classList.toggle("hidden", isAdmin());
-      document.getElementById("logoutBtn").classList.toggle("hidden", !isAdmin());
-      renderTable();
+    function isClosedStatus(row) {
+      const st = norm(row.status);
+      if (st === "closed") return true;
+      const cd = String(row.closing_date || "").trim();
+      return cd !== "" && cd !== "-";
     }
 
-    function openLoginModal() {
-      document.getElementById("loginError").textContent = "";
-      document.getElementById("loginModal").classList.remove("hidden");
+    function isActiveStatus(row) {
+      return !isClosedStatus(row);
     }
 
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.add("hidden");
-    }
-
-    async function doAdminLogin() {
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const err = document.getElementById("loginError");
-      err.textContent = "";
-
-      try {
-        const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-          method: "POST",
-          headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error_description || data.msg || "Login failed");
-        session = data;
-        localStorage.setItem("moments_yss_session", JSON.stringify(data));
-        closeLoginModal();
-        syncAuthButtons();
-        await loadAllData();
-      } catch (e) {
-        err.textContent = e.message;
+    function getAvatarUrl(photo) {
+      const fallback = "https://www.w3schools.com/howto/img_avatar.png";
+      if (!photo) return fallback;
+      const p = String(photo).trim();
+      if (p.includes("drive.google.com")) {
+        let id = "";
+        if (p.includes("/d/")) id = p.split("/d/")[1].split("/")[0];
+        else if (p.includes("id=")) id = p.split("id=")[1].split("&")[0];
+        if (id) return "https://lh3.googleusercontent.com/d/" + id;
       }
+      return p || fallback;
     }
 
-    function logoutAdmin() {
-      session = null;
-      localStorage.removeItem("moments_yss_session");
-      syncAuthButtons();
-    }
+    async function sbFetch(table, options = {}) {
+      if (!SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY === "YOUR_SB_PUBLISHABLE_KEY") {
+        throw new Error("Please set SUPABASE_PUBLISHABLE_KEY in index.html");
+      }
+      const method = options.method || "GET";
+      const query = options.query || "?select=*";
+      const headers = {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      };
+      if (options.prefer) headers["Prefer"] = options.prefer;
 
-    async function fetchTable(name) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${name}?select=*`, {
-        headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${bearer()}` }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, {
+        method,
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined
       });
-      if (!res.ok) throw new Error(`${name} (${res.status}): ${await res.text()}`);
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`${table} (${res.status}): ${errText}`);
+      }
+      if (res.status === 204) return null;
       return await res.json();
     }
 
-    function getPl2LatestBalance(rows) {
-      const latest = new Map();
-      rows.forEach(r => {
-        const key = `${(r.sheet_name || "").trim()}__${(r.loan_id || "").trim()}`;
-        latest.set(key, n(r.final_balance));
-      });
-      return Array.from(latest.values()).reduce((a, b) => a + b, 0);
-    }
-
-    async function loadAllData() {
-      const statusEl = document.getElementById("statusLine");
-      statusEl.textContent = "Supabase ഡാറ്റ സിങ്ക് ചെയ്യുന്നു...";
-      try {
-        const keys = Object.keys(SCHEMAS);
-        const list = await Promise.all(keys.map(k => fetchTable(k)));
-        keys.forEach((k, i) => { db[k] = Array.isArray(list[i]) ? list[i] : []; });
-
-        renderSummary();
-        populateSelectors();
-        renderMemberProfile();
-        renderTable();
-
-        statusEl.textContent = isAdmin()
-          ? `Admin: ${session.user?.email || ""} • Live Connected`
-          : "Supabase Live Connected";
-      } catch (e) {
-        console.error(e);
-        statusEl.innerHTML = `<span class="err-text">Connection Error: ${esc(e.message)}</span>`;
-        document.getElementById("tableWrap").innerHTML = `<div class="empty-state err-text">${esc(e.message)}</div>`;
-      }
-    }
-
-    function renderSummary() {
-      const totalSavings = db.members.reduce((a, r) => a + n(r.saving), 0);
-      const totalChitty = db.chitty_fund.reduce((a, r) => a + n(r.amount_paid), 0);
-      const totalOnamM = db.onam_monthly.reduce((a, r) => a + n(r.total_paid), 0);
-      const totalFund = totalChitty + totalOnamM;
-
-      const pl1Bal = db.personal_loans.reduce((a, r) => a + n(r.balance), 0);
-      const pl2Bal = getPl2LatestBalance(db.personal_loan_2);
-      const onamLoanBal = db.onam_loans.reduce((a, r) => a + n(r.balance), 0);
-      const tripBal = db.trip_loans.reduce((a, r) => a + n(r.balance), 0);
-      const marriageBal = db.marriage_advance.reduce((a, r) => a + Math.max(0, n(r.total_payable) - n(r.total_paid)), 0);
-      const totalLoanBal = pl1Bal + pl2Bal + onamLoanBal + tripBal + marriageBal;
-
-      document.getElementById("heroSavings").textContent = inr(totalSavings);
-      document.getElementById("heroSavingsMeta").textContent = `${db.members.length} Members Active`;
-
-      document.getElementById("heroFund").textContent = inr(totalFund);
-      document.getElementById("heroFundMeta").textContent = `Chitty: ${inr(totalChitty)} • Onam Monthly: ${inr(totalOnamM)}`;
-
-      document.getElementById("heroLoanBal").textContent = inr(totalLoanBal);
-      document.getElementById("heroLoanMeta").textContent = `PL1 + PL2 + Onam + Trip + Marriage`;
-
-      document.getElementById("subChitty").textContent = inr(totalChitty);
-      document.getElementById("subOnamMonthly").textContent = inr(totalOnamM);
-      document.getElementById("subPL1").textContent = inr(pl1Bal);
-      document.getElementById("subPL2").textContent = inr(pl2Bal);
-      document.getElementById("subOnamLoan").textContent = inr(onamLoanBal);
-      document.getElementById("subTripMarriage").textContent = inr(tripBal + marriageBal);
-    }
-
-    function populateSelectors() {
-      const namesSet = new Set();
-      db.members.forEach(m => m.name && namesSet.add(m.name.trim()));
-      ["personal_loans", "onam_loans", "onam_monthly", "trip_loans", "chitty_fund", "marriage_advance"].forEach(t => {
-        db[t].forEach(r => r.member_name && namesSet.add(r.member_name.trim()));
-      });
-      db.personal_loan_2.forEach(r => r.sheet_name && namesSet.add(r.sheet_name.trim()));
-      const allNames = Array.from(namesSet).sort((a, b) => a.localeCompare(b));
-
-      const filterEl = document.getElementById("memberFilter");
-      const curFilter = filterEl.value;
-      filterEl.innerHTML = `<option value="">എല്ലാ മെമ്പർമാരും</option>` +
-        allNames.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
-      if (allNames.includes(curFilter)) filterEl.value = curFilter;
-
-      const memberList = [...new Set(db.members.map(m => (m.name || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-      const profEl = document.getElementById("memberProfileSelect");
-      const curProf = profEl.value;
-      profEl.innerHTML = `<option value="">-- മെമ്പറെ തിരഞ്ഞെടുക്കുക --</option>` +
-        memberList.map(name => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
-      if (memberList.includes(curProf)) profEl.value = curProf;
-    }
-
-    function renderMemberProfile() {
-      const name = document.getElementById("memberProfileSelect").value.trim();
-      if (!name) {
-        document.getElementById("spotlightTitle").textContent = "Member Financial Profile";
-        document.getElementById("mpSaving").textContent = "₹0";
-        document.getElementById("mpChitty").textContent = "₹0";
-        document.getElementById("mpOnamM").textContent = "₹0";
-        document.getElementById("mpLoanTaken").textContent = "₹0";
-        document.getElementById("mpLoanPaid").textContent = "₹0";
-        document.getElementById("mpLoanBal").textContent = "₹0";
-        return;
-      }
-
-      const m = db.members.find(x => (x.name || "").trim() === name) || {};
-      const chitty = db.chitty_fund.filter(x => (x.member_name || "").trim() === name).reduce((a, r) => a + n(r.amount_paid), 0);
-      const onamM = db.onam_monthly.filter(x => (x.member_name || "").trim() === name).reduce((a, r) => a + n(r.total_paid), 0);
-
-      const pl1 = db.personal_loans.filter(x => (x.member_name || "").trim() === name);
-      const ol = db.onam_loans.filter(x => (x.member_name || "").trim() === name);
-      const tl = db.trip_loans.filter(x => (x.member_name || "").trim() === name);
-      const ma = db.marriage_advance.filter(x => (x.member_name || "").trim() === name);
-      const pl2Rows = db.personal_loan_2.filter(x => (x.sheet_name || "").trim() === name);
-
-      const pl2LoanMap = new Map();
-      let pl2Paid = 0;
-      pl2Rows.forEach(r => {
-        const lid = (r.loan_id || "default").trim();
-        pl2LoanMap.set(lid, n(r.loan_amount));
-        pl2Paid += n(r.paid_amount);
-      });
-      const pl2Taken = Array.from(pl2LoanMap.values()).reduce((a, b) => a + b, 0);
-      const pl2Bal = getPl2LatestBalance(pl2Rows);
-
-      const taken =
-        pl1.reduce((a, r) => a + n(r.amount), 0) +
-        pl2Taken +
-        ol.reduce((a, r) => a + n(r.amount), 0) +
-        tl.reduce((a, r) => a + n(r.amount), 0) +
-        ma.reduce((a, r) => a + n(r.amount), 0);
-
-      const paid =
-        pl1.reduce((a, r) => a + n(r.repaid), 0) +
-        pl2Paid +
-        ol.reduce((a, r) => a + n(r.repaid), 0) +
-        tl.reduce((a, r) => a + n(r.repaid), 0) +
-        ma.reduce((a, r) => a + n(r.total_paid), 0);
-
-      const bal =
-        pl1.reduce((a, r) => a + n(r.balance), 0) +
-        pl2Bal +
-        ol.reduce((a, r) => a + n(r.balance), 0) +
-        tl.reduce((a, r) => a + n(r.balance), 0) +
-        ma.reduce((a, r) => a + Math.max(0, n(r.total_payable) - n(r.total_paid)), 0);
-
-      document.getElementById("spotlightTitle").textContent = `${name} (${m.id || "Member"})`;
-      document.getElementById("mpSaving").textContent = inr(m.saving);
-      document.getElementById("mpChitty").textContent = inr(chitty);
-      document.getElementById("mpOnamM").textContent = inr(onamM);
-      document.getElementById("mpLoanTaken").textContent = inr(taken);
-      document.getElementById("mpLoanPaid").textContent = inr(paid);
-      document.getElementById("mpLoanBal").textContent = inr(bal);
-    }
-
-    function getFilteredRows() {
-      const member = document.getElementById("memberFilter").value.trim();
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return (db[activeTab] || []).filter(r => {
-        const mName = String(r.member_name || r.name || r.sheet_name || "").trim();
-        if (member && mName !== member) return false;
-        if (!q) return true;
-        return JSON.stringify(r).toLowerCase().includes(q);
-      });
-    }
-
-    function renderTable() {
-      const rows = getFilteredRows();
-      document.getElementById("countLabel").textContent = `${rows.length} rows`;
-
-      if (!rows.length) {
-        document.getElementById("tableWrap").innerHTML = `<div class="empty-state">ഡാറ്റ ലഭ്യമല്ല.</div>`;
-        return;
-      }
-
-      const cols = SCHEMAS[activeTab].cols;
-      const headHtml = `<tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}${isAdmin() ? "<th>Actions</th>" : ""}</tr>`;
-      const bodyHtml = rows.map((r, i) => {
-        const cells = cols.map(c => {
-          const val = r[c];
-          if (typeof val === "string" && val.startsWith("http")) {
-            return `<td><a href="${esc(val)}" target="_blank" rel="noopener" style="color:var(--sky);text-decoration:none;font-weight:600;">Open Link ↗</a></td>`;
-          }
-          return `<td>${esc(val ?? "")}</td>`;
-        }).join("");
-
-        const actions = isAdmin()
-          ? `<td>
-               <button class="btn-edit" onclick="openFormModal('edit', ${i})">Edit</button>
-               <button class="btn-danger" onclick="deleteEntry(${i})">Delete</button>
-             </td>`
-          : "";
-        return `<tr>${cells}${actions}</tr>`;
-      }).join("");
-
-      document.getElementById("tableWrap").innerHTML = `<table><thead>${headHtml}</thead><tbody>${bodyHtml}</tbody></table>`;
-    }
-
-    function openFormModal(mode, idx = null) {
-      if (!isAdmin()) return;
-      const row = idx !== null ? getFilteredRows()[idx] : null;
-      modalState = { mode, row };
-      const editable = SCHEMAS[activeTab].editable;
-
-      document.getElementById("formModalTitle").textContent =
-        (mode === "add" ? "Add Entry — " : "Edit Entry — ") + activeTab;
-      document.getElementById("formError").textContent = "";
-
-      document.getElementById("formFieldsContainer").innerHTML = editable.map(f => `
-        <div class="field">
-          <label>${esc(f)}</label>
-          <input type="text" data-k="${esc(f)}" value="${esc(row ? (row[f] ?? "") : "")}" />
-        </div>
-      `).join("");
-
-      document.getElementById("formModal").classList.remove("hidden");
-    }
-
-    function closeFormModal() {
-      document.getElementById("formModal").classList.add("hidden");
-    }
-
-    async function submitForm() {
-      const schema = SCHEMAS[activeTab];
-      const payload = {};
-      document.querySelectorAll("#formFieldsContainer [data-k]").forEach(el => {
-        payload[el.dataset.k] = el.value;
-      });
-
-      const errEl = document.getElementById("formError");
-      errEl.textContent = "";
+    async function loadAllData(manual = false) {
+      const statusEl = document.getElementById("connStatus");
+      if (statusEl) statusEl.innerText = manual ? "Syncing Supabase..." : "Connecting...";
 
       try {
-        let url = `${SUPABASE_URL}/rest/v1/${activeTab}`;
-        let method = "POST";
-        if (modalState.mode === "edit" && modalState.row) {
-          const pkVal = modalState.row[schema.pk];
-          url += `?${encodeURIComponent(schema.pk)}=eq.${encodeURIComponent(pkVal)}`;
-          method = "PATCH";
+        const [
+          members,
+          personal_loans,
+          personal_loan_2,
+          onam_loans,
+          onam_monthly,
+          trip_loans,
+          chitty_fund,
+          marriage_advance,
+          updates_reports
+        ] = await Promise.all([
+          sbFetch("members", { query: "?select=*&order=id.asc" }),
+          sbFetch("personal_loans", { query: "?select=*" }),
+          sbFetch("personal_loan_2", { query: "?select=*" }),
+          sbFetch("onam_loans", { query: "?select=*" }),
+          sbFetch("onam_monthly", { query: "?select=*&order=member_id.asc" }),
+          sbFetch("trip_loans", { query: "?select=*" }),
+          sbFetch("chitty_fund", { query: "?select=*&order=member_id.asc" }),
+          sbFetch("marriage_advance", { query: "?select=*" }),
+          sbFetch("updates_reports", { query: "?select=*" })
+        ]);
+
+        DB = {
+          members: (members || []).filter(r => norm(r.id) !== "grand total"),
+          personal_loans: (personal_loans || []).filter(r => !norm(r.loan_id).includes("total")),
+          personal_loan_2: (personal_loan_2 || []).filter(r => !norm(r.loan_id).includes("total")),
+          onam_loans: (onam_loans || []).filter(r => !norm(r.loan_id).includes("total")),
+          onam_monthly: (onam_monthly || []).filter(r => norm(r.member_id) !== "grand total"),
+          trip_loans: (trip_loans || []).filter(r => !norm(r.loan_id).includes("total")),
+          chitty_fund: (chitty_fund || []).filter(r => norm(r.member_id) !== "grand total"),
+          marriage_advance: marriage_advance || [],
+          updates_reports: updates_reports || []
+        };
+
+        if (statusEl) statusEl.innerText = "Supabase Live Connected";
+        const nowStr = new Date().toLocaleDateString("en-GB").replace(/\//g, ".");
+        document.getElementById("lastSyncText").innerText = "Updated: " + nowStr;
+
+        updateAdminUI();
+        computeAndRenderOverview();
+        renderCurrentView();
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.innerText = "Connection Error";
+        document.getElementById("membersTableBody").innerHTML =
+          `<tr><td colspan="4" style="text-align:center;padding:24px;color:#dc2626;font-weight:700;">⚠️ ${err.message}</td></tr>`;
+      }
+    }
+
+    function computeFinancials() {
+      // 1. Weekly Savings
+      const totalWeeklySavings = DB.members.reduce((s, m) => s + num(m.saving), 0);
+
+      // 2. Personal Loan 1.0
+      let pl1ActiveIssued = 0, pl1Balance = 0, pl1Profit = 0, pl1Fine = 0, pl1ActiveCount = 0, pl1ClosedCount = 0;
+      DB.personal_loans.forEach(l => {
+        const act = isActiveStatus(l);
+        if (act) {
+          pl1ActiveCount++;
+          pl1ActiveIssued += num(l.amount);
+        } else {
+          pl1ClosedCount++;
         }
+        pl1Balance += num(l.balance);
+        pl1Profit += num(l.interest_paid);
+        pl1Fine += num(l.fine);
+      });
+      const pl1ProfitAndFine = Math.round(pl1Profit + pl1Fine);
 
-        const res = await fetch(url, {
-          method,
-          headers: {
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Authorization": `Bearer ${bearer()}`,
-            "Content-Type": "application/json",
-            "Prefer": "return=representation"
-          },
-          body: JSON.stringify(payload)
+      // 3. Personal Loan 2.0 (grouped by sheet_name + loan_id just like Apps Script)
+      const pl2Groups = {};
+      DB.personal_loan_2.forEach(r => {
+        const key = `${norm(r.sheet_name)}_${norm(r.loan_id)}`;
+        if (!pl2Groups[key]) pl2Groups[key] = [];
+        pl2Groups[key].push(r);
+      });
+
+      let pl2TotalIssued = 0, pl2ActiveIssued = 0, pl2ActiveBalance = 0, pl2TotalBalance = 0, pl2Profit = 0, pl2Fine = 0, pl2ActiveCount = 0, pl2ClosedCount = 0;
+      Object.values(pl2Groups).forEach(group => {
+        const closed = group.some(r => {
+          const tt = norm(r.trans_type);
+          const fb = num(r.final_balance);
+          return norm(r.status) === "closed" || tt.includes("loan closed") || (fb === 0 && (tt.includes("repayment") || tt.includes("closed")));
         });
-        if (!res.ok) throw new Error(await res.text());
+        if (closed) pl2ClosedCount++; else pl2ActiveCount++;
 
-        closeFormModal();
-        await loadAllData();
-      } catch (e) {
-        errEl.textContent = e.message;
+        const hasLoanGiven = group.some(r => norm(r.trans_type).includes("loan given"));
+        let fallbackAdded = false;
+        let groupIssued = 0;
+
+        group.forEach(r => {
+          const tt = norm(r.trans_type);
+          const amt = num(r.loan_amount);
+          const fb = num(r.final_balance);
+          if (hasLoanGiven) {
+            if (tt.includes("loan given")) { pl2TotalIssued += amt; groupIssued += amt; }
+          } else if (!fallbackAdded && amt > 0) {
+            pl2TotalIssued += amt; groupIssued += amt; fallbackAdded = true;
+          }
+          pl2Profit += num(r.interest_paid);
+          pl2Fine += num(r.fine);
+          pl2TotalBalance += fb;
+          if (!closed) pl2ActiveBalance += fb;
+        });
+
+        if (!closed) pl2ActiveIssued += groupIssued;
+      });
+      const pl2ProfitAndFine = Math.round(pl2Profit + pl2Fine);
+
+      // 4. Trip Fund Loan
+      let tripActiveIssued = 0, tripBalance = 0, tripProfit = 0, tripFine = 0, tripActiveCount = 0, tripClosedCount = 0;
+      DB.trip_loans.forEach(l => {
+        const act = isActiveStatus(l);
+        if (act) {
+          tripActiveCount++;
+          tripActiveIssued += num(l.amount);
+        } else {
+          tripClosedCount++;
+          tripProfit += num(l.interest_due);
+        }
+        tripBalance += num(l.balance);
+        tripFine += num(l.fine);
+      });
+      const tripAvailableBalance = TRIP_CAPITAL - tripActiveIssued;
+
+      // 5. Onam Monthly & Onam Fund Loan
+      const onamMonthlyTotal = DB.onam_monthly.reduce((s, r) => s + num(r.total_paid), 0);
+      const totalOnamFund = onamMonthlyTotal + ONAM_OPENING_BONUS;
+
+      let onamActiveIssued = 0, onamLoanBalance = 0, onamProfit = 0, onamFine = 0, onamActiveCount = 0, onamClosedCount = 0;
+      DB.onam_loans.forEach(l => {
+        const act = isActiveStatus(l);
+        if (act) {
+          onamActiveCount++;
+          onamActiveIssued += num(l.amount);
+        } else {
+          onamClosedCount++;
+        }
+        onamLoanBalance += num(l.balance);
+        onamProfit += num(l.interest_paid);
+        onamFine += num(l.fine);
+      });
+      const onamProfitAndFine = Math.round(onamProfit + onamFine);
+      const onamAvailableBalance = totalOnamFund + onamProfitAndFine - onamActiveIssued;
+      const onamProfitSharePerMember = onamProfitAndFine / MEMBER_COUNT_FOR_ONAM_SHARE;
+
+      // 6. Chitty Fund 200
+      const chittyTotal = DB.chitty_fund.reduce((s, r) => s + num(r.amount_paid), 0);
+
+      // 7. Marriage Advance
+      let marriageClosedFineProfit = 0, marriagePendingBalance = 0;
+      DB.marriage_advance.forEach(m => {
+        const closed = isClosedStatus(m);
+        const fine = num(m.fine);
+        const payable = num(m.total_payable) || (num(m.amount) + fine);
+        const paid = num(m.total_paid);
+        if (closed) {
+          marriageClosedFineProfit += fine;
+        } else {
+          marriagePendingBalance += Math.max(0, payable - paid);
+        }
+      });
+
+      // 8. Exact Available Total Fund Formula (Matches Apps Script Screenshot 2: ₹2,67,350)
+      const availableTotalFund =
+        totalWeeklySavings +
+        pl1ProfitAndFine +
+        pl2ProfitAndFine +
+        marriageClosedFineProfit -
+        pl1ActiveIssued -
+        pl2ActiveIssued +
+        tripAvailableBalance;
+
+      return {
+        totalWeeklySavings,
+        pl1ActiveIssued, pl1Balance, pl1ProfitAndFine, pl1ActiveCount, pl1ClosedCount,
+        pl2TotalIssued, pl2ActiveIssued, pl2ActiveBalance, pl2TotalBalance, pl2ProfitAndFine, pl2ActiveCount, pl2ClosedCount,
+        tripActiveIssued, tripBalance, tripProfit, tripFine, tripAvailableBalance, tripActiveCount, tripClosedCount,
+        onamMonthlyTotal, totalOnamFund, onamActiveIssued, onamLoanBalance, onamProfitAndFine, onamAvailableBalance, onamProfitSharePerMember, onamActiveCount, onamClosedCount,
+        chittyTotal,
+        marriageClosedFineProfit, marriagePendingBalance,
+        availableTotalFund
+      };
+    }
+
+    function computeAndRenderOverview() {
+      const f = computeFinancials();
+      document.getElementById("availableTotalFund").innerText = fmt(f.availableTotalFund);
+      document.getElementById("fundBreakupText").innerHTML =
+        `Savings: <b>${fmt(f.totalWeeklySavings)}</b> • PL Profit: <b>${fmt(f.pl1ProfitAndFine)}</b> • PL 2.0 Profit: <b>${fmt(f.pl2ProfitAndFine)}</b> • Marriage Fine: <b>${fmt(f.marriageClosedFineProfit)}</b>`;
+      document.getElementById("fundDeductionText").innerHTML =
+        `Active Deductions: PL Issued -${fmt(f.pl1ActiveIssued)} | PL 2.0 Issued -${fmt(f.pl2ActiveIssued)}`;
+
+      document.getElementById("tripFundPill").innerText = `Trip Fund Available: ${fmt(f.tripAvailableBalance)}`;
+      document.getElementById("onamFundPill").innerText = `Onam Fund Bal: ${fmt(f.onamAvailableBalance)}`;
+
+      document.getElementById("totalWeeklySavings").innerText = fmt(f.totalWeeklySavings);
+      document.getElementById("activeMembersCount").innerText = DB.members.length;
+
+      document.getElementById("miniChitty").innerText = fmt(f.chittyTotal);
+      document.getElementById("miniOnamMonthly").innerText = fmt(f.onamMonthlyTotal);
+      document.getElementById("miniPL1").innerText = fmt(f.pl1Balance);
+      document.getElementById("miniPL2").innerText = fmt(f.pl2ActiveBalance || f.pl2TotalBalance);
+      document.getElementById("miniOnamLoan").innerText = fmt(f.onamLoanBalance);
+      document.getElementById("miniTripMarriage").innerText = fmt(f.tripBalance + f.marriagePendingBalance);
+    }
+
+    function switchTab(tab, el) {
+      currentTab = tab;
+      currentStatusFilter = "all";
+      document.querySelectorAll("#navList li").forEach(li => li.classList.remove("active-nav"));
+      if (el) el.classList.add("active-nav");
+      document.getElementById("sidebar").classList.remove("open");
+
+      const titles = {
+        dashboard: ["Financial Overview", "Real-time group savings, active loans, and fund distribution"],
+        personal: ["Personal Loan", "Active and closed personal loan records"],
+        personal2: ["Personal Loan 2.0", "Member-wise installment and interest ledger"],
+        onam: ["Onam Fund Loan", "Onam fund loan distribution and profit share"],
+        onamMonthly: ["Onam Fund Monthly 1000", "Monthly member contributions"],
+        trip: ["Trip Fund Loan", "Trip capital and loan repayments"],
+        chitty: ["Chitty Fund 200", "Member chitty installments and totals"],
+        marriageAdvance: ["Marriage Advance", "Marriage advance issues, due dates, and fines"],
+        updates: ["Updates & Reports", "Published financial reports and media folders"]
+      };
+      document.getElementById("pageHeading").innerText = titles[tab][0];
+      document.getElementById("pageSubheading").innerText = titles[tab][1];
+      updateAdminUI();
+      renderCurrentView();
+    }
+
+    function renderCurrentView() {
+      const dash = document.getElementById("dashboardView");
+      const sub = document.getElementById("subPageView");
+      if (currentTab === "dashboard") {
+        dash.style.display = "block";
+        sub.style.display = "none";
+        renderMembersTable();
+      } else {
+        dash.style.display = "none";
+        sub.style.display = "block";
+        if (currentTab === "personal") renderLoanPage("personal_loans", "Personal Loan");
+        else if (currentTab === "personal2") renderPersonalLoan2Page();
+        else if (currentTab === "onam") renderLoanPage("onam_loans", "Onam Fund Loan");
+        else if (currentTab === "trip") renderLoanPage("trip_loans", "Trip Fund Loan");
+        else if (currentTab === "onamMonthly") renderOnamMonthlyPage();
+        else if (currentTab === "chitty") renderChittyPage();
+        else if (currentTab === "marriageAdvance") renderMarriageAdvancePage();
+        else if (currentTab === "updates") renderUpdatesPage();
       }
     }
 
-    async function deleteEntry(idx) {
-      if (!isAdmin()) return;
-      const row = getFilteredRows()[idx];
-      if (!row) return;
-      if (!confirm("ഈ എൻട്രി ഡിലീറ്റ് ചെയ്യണോ?")) return;
+    function renderMembersTable() {
+      const q = norm(document.getElementById("memberSearchInput").value);
+      const list = DB.members.filter(m => !q || norm(m.name).includes(q) || norm(m.id).includes(q));
+      const tbody = document.getElementById("membersTableBody");
 
-      const schema = SCHEMAS[activeTab];
-      const pkVal = row[schema.pk];
-      const url = `${SUPABASE_URL}/rest/v1/${activeTab}?${encodeURIComponent(schema.pk)}=eq.${encodeURIComponent(pkVal)}`;
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:#64748b;">No matching members found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => `
+        <tr onclick="openMemberProfile('${m.id}')" style="cursor:pointer;">
+          <td style="font-weight:700;color:#64748b;">#${m.id}</td>
+          <td>
+            <div class="member-cell">
+              <img class="avatar" src="${getAvatarUrl(m.photo)}" onerror="this.src='https://www.w3schools.com/howto/img_avatar.png'">
+              <div>
+                <div style="font-weight:700;color:#0f172a;">${m.name}</div>
+                <div style="font-size:11px;color:#94a3b8;">Tap to view personal loans & funds</div>
+              </div>
+            </div>
+          </td>
+          <td style="text-align:right;font-weight:800;color:#059669;font-size:14px;">${fmt(m.saving)}</td>
+          ${isAdmin ? `
+            <td class="action-col" style="text-align:right;" onclick="event.stopPropagation()">
+              <button class="action-btn" onclick='openCrudModal(${JSON.stringify(m)})'>Edit</button>
+              <button class="action-btn del" onclick="deleteRecord('members', '${m.id}')">Del</button>
+            </td>` : ""}
+        </tr>
+      `).join("");
+    }
+
+    function openMemberProfile(memberId) {
+      const m = DB.members.find(x => norm(x.id) === norm(memberId));
+      if (!m) return;
+      const mName = norm(m.name);
+      const mId = norm(m.id);
+      const f = computeFinancials();
+
+      const p1 = DB.personal_loans.filter(l => norm(l.name) === mName && isActiveStatus(l));
+      const p2 = DB.personal_loan_2.filter(l => norm(l.sheet_name) === mName && isActiveStatus(l));
+      const ol = DB.onam_loans.filter(l => norm(l.name) === mName && isActiveStatus(l));
+      const tl = DB.trip_loans.filter(l => norm(l.name) === mName && isActiveStatus(l));
+      const ma = DB.marriage_advance.filter(x => norm(x.name) === mName && isActiveStatus(x));
+
+      const om = DB.onam_monthly.find(x => norm(x.member_id) === mId || norm(x.name) === mName) || { total_paid: 0, total_months: 0 };
+      const ch = DB.chitty_fund.find(x => norm(x.member_id) === mId || norm(x.name) === mName) || { amount_paid: 0, installment: 0 };
+      const estOnamReturn = num(om.total_paid) + f.onamProfitSharePerMember;
+
+      let activeItemsHtml = "";
+      const addLoanCard = (title, items, amtKey, balKey, dateKey) => {
+        items.forEach(item => {
+          activeItemsHtml += `
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>${title} (${item.loan_id || "-"})</span>
+                <span class="badge badge-active">Active</span>
+              </div>
+              <div style="margin-top:4px;color:#475569;">Loan: <b>${fmt(item[amtKey])}</b> • Balance: <b style="color:#dc2626;">${fmt(item[balKey])}</b></div>
+              <div style="margin-top:3px;font-size:11px;color:#64748b;">Date: ${item[dateKey] || "-"} | As of: ${item.as_of_date || "-"}</div>
+            </div>`;
+        });
+      };
+
+      addLoanCard("Personal Loan", p1, "amount", "balance", "loan_date");
+      addLoanCard("Personal Loan 2.0", p2, "loan_amount", "final_balance", "tx_date");
+      addLoanCard("Onam Fund Loan", ol, "amount", "balance", "loan_date");
+      addLoanCard("Trip Fund Loan", tl, "amount", "balance", "loan_date");
+
+      ma.forEach(item => {
+        const pay = num(item.total_payable) || (num(item.amount) + num(item.fine));
+        activeItemsHtml += `
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px;">
+            <div style="display:flex;justify-content:space-between;font-weight:700;color:#991b1b;">
+              <span>💍 Marriage Advance</span>
+              <span class="badge badge-active">Active</span>
+            </div>
+            <div style="margin-top:4px;color:#dc2626;font-weight:800;">Payable: ${fmt(pay)} <span style="font-weight:500;color:#64748b;">(Adv: ${fmt(item.amount)} + Fine: ${fmt(item.fine)})</span></div>
+            <div style="margin-top:3px;font-size:11px;color:#64748b;">Date: ${item.trans_date || "-"} | Due: ${item.due_date || "-"}</div>
+          </div>`;
+      });
+
+      if (!activeItemsHtml) {
+        activeItemsHtml = `<div style="padding:12px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;color:#64748b;font-size:12px;margin-bottom:10px;">✅ No active loans or pending marriage advances.</div>`;
+      }
+
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+          <div class="modal-box">
+            <div class="modal-head">
+              <span>Member Financial Profile</span>
+              <button class="action-btn" onclick="closeModal()">✕ Close</button>
+            </div>
+            <div class="modal-body">
+              <div style="text-align:center;margin-bottom:14px;">
+                <img src="${getAvatarUrl(m.photo)}" style="width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #10b981;" onerror="this.src='https://www.w3schools.com/howto/img_avatar.png'">
+                <h3 style="margin-top:6px;font-size:1.1rem;">${m.name} <span style="color:#64748b;">(#${m.id})</span></h3>
+                <span style="display:inline-block;margin-top:5px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">Weekly Savings: ${fmt(m.saving)}</span>
+              </div>
+
+              <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Active Loans & Advances</div>
+              ${activeItemsHtml}
+
+              <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin:12px 0 6px 0;">Savings & Chitty Investments</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;">
+                  <div style="font-size:11px;font-weight:700;color:#166534;">Onam Monthly</div>
+                  <div style="font-size:12.5px;margin-top:3px;">Paid: <b>${fmt(om.total_paid)}</b> (${num(om.total_months)} mos)</div>
+                  <div style="font-size:12px;color:#059669;font-weight:700;margin-top:2px;">Est. Return: ${fmt(estOnamReturn)}</div>
+                </div>
+                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;">
+                  <div style="font-size:11px;font-weight:700;color:#1e40af;">Chitty Fund 200</div>
+                  <div style="font-size:12.5px;margin-top:3px;">Paid: <b>${fmt(ch.amount_paid)}</b></div>
+                  <div style="font-size:12px;color:#475569;margin-top:2px;">Installments: <b>${num(ch.installment)}</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderLoanPage(tableName, title) {
+      const f = computeFinancials();
+      const rows = DB[tableName] || [];
+      const activeRows = rows.filter(isActiveStatus);
+      const closedRows = rows.filter(isClosedStatus);
+
+      let summaryHtml = "";
+      if (tableName === "personal_loans") {
+        summaryHtml = `
+          <div class="sub-metrics-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="mini-card"><span>Active Issued</span><strong style="color:#2563eb;">${fmt(f.pl1ActiveIssued)}</strong></div>
+            <div class="mini-card"><span>Final Balance</span><strong style="color:#dc2626;">${fmt(f.pl1Balance)}</strong></div>
+            <div class="mini-card"><span>Profit & Fine</span><strong style="color:#d97706;">${fmt(f.pl1ProfitAndFine)}</strong></div>
+            <div class="mini-card"><span>Loan Count</span><strong>Act: ${activeRows.length} | Cls: ${closedRows.length}</strong></div>
+          </div>`;
+      } else if (tableName === "onam_loans") {
+        summaryHtml = `
+          <div class="sub-metrics-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="mini-card"><span>Total Onam Fund</span><strong>${fmt(f.totalOnamFund)}</strong></div>
+            <div class="mini-card"><span>Available Balance</span><strong style="color:#059669;">${fmt(f.onamAvailableBalance)}</strong></div>
+            <div class="mini-card"><span>Profit & Fine</span><strong style="color:#d97706;">${fmt(f.onamProfitAndFine)}</strong></div>
+            <div class="mini-card"><span>Loan Count</span><strong>Act: ${activeRows.length} | Cls: ${closedRows.length}</strong></div>
+          </div>`;
+      } else if (tableName === "trip_loans") {
+        summaryHtml = `
+          <div class="sub-metrics-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="mini-card"><span>Trip Capital</span><strong>${fmt(TRIP_CAPITAL)}</strong></div>
+            <div class="mini-card"><span>Active Issued</span><strong style="color:#2563eb;">${fmt(f.tripActiveIssued)}</strong></div>
+            <div class="mini-card"><span>Available Balance</span><strong style="color:#059669;">${fmt(f.tripAvailableBalance)}</strong></div>
+            <div class="mini-card"><span>Loan Count</span><strong>Act: ${activeRows.length} | Cls: ${closedRows.length}</strong></div>
+          </div>`;
+      }
+
+      document.getElementById("subPageView").innerHTML = `
+        ${summaryHtml}
+        <div class="section-card">
+          <div class="section-card-header">
+            <div class="filter-tabs">
+              <button class="filter-btn ${currentStatusFilter==='all'?'active':''}" onclick="setFilter('all')">All (${rows.length})</button>
+              <button class="filter-btn ${currentStatusFilter==='active'?'active':''}" onclick="setFilter('active')">Active (${activeRows.length})</button>
+              <button class="filter-btn ${currentStatusFilter==='closed'?'active':''}" onclick="setFilter('closed')">Closed (${closedRows.length})</button>
+            </div>
+            <input type="text" class="search-input" id="subSearch" onkeyup="filterLoanRows('${tableName}')" placeholder="Search name or loan ID...">
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th><th>Loan ID</th><th>Name</th><th>Amount</th><th>Months</th><th>Interest</th>
+                  ${tableName !== "trip_loans" ? "<th>Int. Paid</th>" : ""}
+                  <th>Total Payable</th><th>Paid</th><th>Fine</th><th>Balance</th><th>Closing</th><th>Status</th>
+                  ${isAdmin ? "<th class='action-col'>Actions</th>" : ""}
+                </tr>
+              </thead>
+              <tbody id="loanRowsBody"></tbody>
+            </table>
+          </div>
+        </div>`;
+
+      filterLoanRows(tableName);
+    }
+
+    function setFilter(st) {
+      currentStatusFilter = st;
+      renderCurrentView();
+    }
+
+    function filterLoanRows(tableName) {
+      const q = norm(document.getElementById("subSearch")?.value);
+      const rows = (DB[tableName] || []).filter(r => {
+        const closed = isClosedStatus(r);
+        if (currentStatusFilter === "active" && closed) return false;
+        if (currentStatusFilter === "closed" && !closed) return false;
+        return !q || norm(r.name).includes(q) || norm(r.loan_id).includes(q);
+      });
+
+      rows.sort((a, b) => (isClosedStatus(a) ? 1 : 0) - (isClosedStatus(b) ? 1 : 0));
+
+      document.getElementById("loanRowsBody").innerHTML = rows.map(r => {
+        const closed = isClosedStatus(r);
+        return `
+          <tr>
+            <td>${r.loan_date || ""}</td>
+            <td style="font-weight:700;color:#64748b;">${r.loan_id || ""}</td>
+            <td style="font-weight:700;">${r.name || ""}</td>
+            <td style="font-weight:700;">${fmt(r.amount)}</td>
+            <td>${num(r.months)}</td>
+            <td>${fmt(r.interest_due)}</td>
+            ${tableName !== "trip_loans" ? `<td style="color:#059669;font-weight:700;">${fmt(r.interest_paid)}</td>` : ""}
+            <td>${fmt(r.total_payable)}</td>
+            <td style="color:#2563eb;font-weight:700;">${fmt(r.repaid)}</td>
+            <td>${fmt(r.fine)}</td>
+            <td style="color:#dc2626;font-weight:800;">${fmt(r.balance)}</td>
+            <td>${r.closing_date || "-"}</td>
+            <td><span class="badge ${closed ? 'badge-closed' : 'badge-active'}">${closed ? 'Closed' : 'Active'}</span></td>
+            ${isAdmin ? `
+              <td class="action-col">
+                <button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button>
+                <button class="action-btn del" onclick="deleteRecord('${tableName}', '${r.loan_id}', 'loan_id')">Del</button>
+              </td>` : ""}
+          </tr>`;
+      }).join("") || `<tr><td colspan="14" style="text-align:center;padding:24px;color:#64748b;">No records found.</td></tr>`;
+    }
+
+    function renderPersonalLoan2Page() {
+      const f = computeFinancials();
+      const rows = DB.personal_loan_2 || [];
+      document.getElementById("subPageView").innerHTML = `
+        <div class="sub-metrics-grid" style="grid-template-columns:repeat(4,1fr);">
+          <div class="mini-card"><span>Active Issued</span><strong style="color:#2563eb;">${fmt(f.pl2ActiveIssued)}</strong></div>
+          <div class="mini-card"><span>Active Balance</span><strong style="color:#dc2626;">${fmt(f.pl2ActiveBalance)}</strong></div>
+          <div class="mini-card"><span>Profit & Fine</span><strong style="color:#d97706;">${fmt(f.pl2ProfitAndFine)}</strong></div>
+          <div class="mini-card"><span>Loan Count</span><strong>Act: ${f.pl2ActiveCount} | Cls: ${f.pl2ClosedCount}</strong></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-header">
+            <h2>💎 Personal Loan 2.0 Ledger</h2>
+            <input type="text" class="search-input" id="pl2Search" onkeyup="filterPL2Rows()" placeholder="Search member or loan ID...">
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th><th>Date</th><th>Loan ID</th><th>Type</th><th>Loan Amt</th><th>Months</th>
+                  <th>Int. Paid</th><th>Total Paid</th><th>Fine</th><th>Final Bal</th><th>Status</th>
+                  ${isAdmin ? "<th class='action-col'>Actions</th>" : ""}
+                </tr>
+              </thead>
+              <tbody id="pl2Body"></tbody>
+            </table>
+          </div>
+        </div>`;
+      filterPL2Rows();
+    }
+
+    function filterPL2Rows() {
+      const q = norm(document.getElementById("pl2Search")?.value);
+      const rows = (DB.personal_loan_2 || []).filter(r => !q || norm(r.sheet_name).includes(q) || norm(r.loan_id).includes(q));
+      document.getElementById("pl2Body").innerHTML = rows.map(r => {
+        const closed = isClosedStatus(r);
+        return `
+          <tr>
+            <td style="font-weight:700;">${r.sheet_name || ""}</td>
+            <td>${r.tx_date || ""}</td>
+            <td style="font-weight:700;color:#64748b;">${r.loan_id || ""}</td>
+            <td>${r.trans_type || ""}</td>
+            <td style="font-weight:700;">${fmt(r.loan_amount)}</td>
+            <td>${num(r.months_passed)}</td>
+            <td style="color:#059669;font-weight:700;">${fmt(r.interest_paid)}</td>
+            <td style="color:#2563eb;font-weight:700;">${fmt(r.total_paid)}</td>
+            <td>${fmt(r.fine)}</td>
+            <td style="color:#dc2626;font-weight:800;">${fmt(r.final_balance)}</td>
+            <td><span class="badge ${closed ? 'badge-closed' : 'badge-active'}">${closed ? 'Closed' : 'Active'}</span></td>
+            ${isAdmin ? `
+              <td class="action-col">
+                <button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button>
+                <button class="action-btn del" onclick="deleteRecord('personal_loan_2', '${r.id}')">Del</button>
+              </td>` : ""}
+          </tr>`;
+      }).join("") || `<tr><td colspan="12" style="text-align:center;padding:24px;color:#64748b;">No records found.</td></tr>`;
+    }
+
+    function renderOnamMonthlyPage() {
+      const f = computeFinancials();
+      document.getElementById("subPageView").innerHTML = `
+        <div class="sub-metrics-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="mini-card"><span>Total Collected</span><strong style="color:#059669;">${fmt(f.onamMonthlyTotal)}</strong></div>
+          <div class="mini-card"><span>Profit Share / Member</span><strong style="color:#2563eb;">${fmt(f.onamProfitSharePerMember)}</strong></div>
+          <div class="mini-card"><span>Members</span><strong>${DB.onam_monthly.length}</strong></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-header"><h2>📅 Onam Fund Monthly 1000</h2></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Total Paid</th><th>Fine</th><th>Months</th>${isAdmin ? "<th class='action-col'>Actions</th>" : ""}</tr></thead>
+              <tbody>
+                ${DB.onam_monthly.map(r => `
+                  <tr>
+                    <td style="font-weight:700;color:#64748b;">#${r.member_id || ""}</td>
+                    <td style="font-weight:700;">${r.name || ""}</td>
+                    <td style="color:#059669;font-weight:800;">${fmt(r.total_paid)}</td>
+                    <td>${fmt(r.fine)}</td>
+                    <td><b>${num(r.total_months)}</b> Months</td>
+                    ${isAdmin ? `<td class="action-col"><button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button><button class="action-btn del" onclick="deleteRecord('onam_monthly', '${r.member_id}', 'member_id')">Del</button></td>` : ""}
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderChittyPage() {
+      const f = computeFinancials();
+      document.getElementById("subPageView").innerHTML = `
+        <div class="sub-metrics-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="mini-card"><span>Total Chitty Collected</span><strong style="color:#059669;">${fmt(f.chittyTotal)}</strong></div>
+          <div class="mini-card"><span>Members</span><strong>${DB.chitty_fund.length}</strong></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-header"><h2>🏦 Chitty Fund 200</h2></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>ID</th><th>Name</th><th>Installments</th><th>Amount Paid</th><th>Remarks</th>${isAdmin ? "<th class='action-col'>Actions</th>" : ""}</tr></thead>
+              <tbody>
+                ${DB.chitty_fund.map(r => `
+                  <tr>
+                    <td style="font-weight:700;color:#64748b;">#${r.member_id || ""}</td>
+                    <td style="font-weight:700;">${r.name || ""}</td>
+                    <td>${num(r.installment)}</td>
+                    <td style="color:#059669;font-weight:800;">${fmt(r.amount_paid)}</td>
+                    <td style="color:#64748b;">${r.remarks || "-"}</td>
+                    ${isAdmin ? `<td class="action-col"><button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button><button class="action-btn del" onclick="deleteRecord('chitty_fund', '${r.member_id}', 'member_id')">Del</button></td>` : ""}
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderMarriageAdvancePage() {
+      const f = computeFinancials();
+      document.getElementById("subPageView").innerHTML = `
+        <div class="sub-metrics-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="mini-card"><span>Closed Fine Profit</span><strong style="color:#059669;">${fmt(f.marriageClosedFineProfit)}</strong></div>
+          <div class="mini-card"><span>Pending Advance Balance</span><strong style="color:#dc2626;">${fmt(f.marriagePendingBalance)}</strong></div>
+          <div class="mini-card"><span>Total Entries</span><strong>${DB.marriage_advance.length}</strong></div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-header"><h2>💍 Marriage Advance</h2></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Sl</th><th>Name</th><th>Amount</th><th>Date</th><th>Due Date</th><th>Closing</th><th>Fine</th><th>Payable</th><th>Paid</th>${isAdmin ? "<th class='action-col'>Actions</th>" : ""}</tr></thead>
+              <tbody>
+                ${DB.marriage_advance.map(r => {
+                  const payable = num(r.total_payable) || (num(r.amount) + num(r.fine));
+                  return `
+                    <tr>
+                      <td>${r.sl_no || ""}</td>
+                      <td style="font-weight:700;">${r.name || ""}</td>
+                      <td style="font-weight:700;">${fmt(r.amount)}</td>
+                      <td>${r.trans_date || ""}</td>
+                      <td style="color:#dc2626;">${r.due_date || ""}</td>
+                      <td>${r.closing_date || "-"}</td>
+                      <td style="color:#dc2626;font-weight:700;">${fmt(r.fine)}</td>
+                      <td style="font-weight:800;">${fmt(payable)}</td>
+                      <td style="color:#059669;font-weight:700;">${fmt(r.total_paid)}</td>
+                      ${isAdmin ? `<td class="action-col"><button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button><button class="action-btn del" onclick="deleteRecord('marriage_advance', '${r.sl_no}', 'sl_no')">Del</button></td>` : ""}
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function renderUpdatesPage() {
+      document.getElementById("subPageView").innerHTML = `
+        <div class="section-card">
+          <div class="section-card-header"><h2>📢 Updates & Reports</h2></div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th style="width:130px;">Date</th><th>Title / Report</th><th style="text-align:center;">Report PDF</th><th style="text-align:center;">Media Link</th>${isAdmin ? "<th class='action-col'>Actions</th>" : ""}</tr></thead>
+              <tbody>
+                ${DB.updates_reports.map(r => `
+                  <tr>
+                    <td style="color:#64748b;font-weight:600;">${r.update_date || ""}</td>
+                    <td style="font-weight:700;">${r.title || ""}</td>
+                    <td style="text-align:center;">${r.budget_details_link ? `<a href="${r.budget_details_link}" target="_blank" style="background:#2563eb;color:#fff;padding:5px 11px;border-radius:7px;text-decoration:none;font-size:11.5px;font-weight:700;">📄 View PDF</a>` : "-"}</td>
+                    <td style="text-align:center;">${r.media_link ? `<a href="${r.media_link}" target="_blank" style="background:#059669;color:#fff;padding:5px 11px;border-radius:7px;text-decoration:none;font-size:11.5px;font-weight:700;">📁 Open Folder</a>` : "-"}</td>
+                    ${isAdmin ? `<td class="action-col"><button class="action-btn" onclick='openCrudModal(${JSON.stringify(r)})'>Edit</button><button class="action-btn del" onclick="deleteRecord('updates_reports', '${r.title}', 'title')">Del</button></td>` : ""}
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================
+    // ADMIN LOGIN & CRUD OPERATIONS
+    // =========================================================
+    function updateAdminUI() {
+      const btn = document.getElementById("adminToggleBtn");
+      const addBtn = document.getElementById("addRecordBtn");
+      const memberCol = document.getElementById("memberAdminCol");
+
+      if (isAdmin) {
+        btn.innerText = "🔓 Admin Logout";
+        btn.classList.add("logged-in");
+        addBtn.style.display = "inline-block";
+        if (memberCol) memberCol.style.display = "table-cell";
+      } else {
+        btn.innerText = "🛡️ Admin Login";
+        btn.classList.remove("logged-in");
+        addBtn.style.display = "none";
+        if (memberCol) memberCol.style.display = "none";
+      }
+    }
+
+    function openAdminModal() {
+      if (isAdmin) {
+        isAdmin = false;
+        localStorage.removeItem("moments_yss_admin");
+        updateAdminUI();
+        renderCurrentView();
+        return;
+      }
+
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+          <div class="modal-box" style="max-width:380px;">
+            <div class="modal-head"><span>🛡️ Admin Access</span><button class="action-btn" onclick="closeModal()">✕</button></div>
+            <div class="modal-body">
+              <div class="form-field">
+                <label>Admin Passcode</label>
+                <input type="password" id="adminPassInput" placeholder="Enter passcode (1234)" onkeypress="if(event.key==='Enter') verifyAdmin()">
+              </div>
+              <button class="btn-primary" style="width:100%;padding:10px;" onclick="verifyAdmin()">Unlock Admin Mode</button>
+              <div id="adminErr" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>`;
+      setTimeout(() => document.getElementById("adminPassInput")?.focus(), 50);
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASSCODE) {
+        isAdmin = true;
+        localStorage.setItem("moments_yss_admin", "true");
+        closeModal();
+        updateAdminUI();
+        renderCurrentView();
+      } else {
+        document.getElementById("adminErr").innerText = "Invalid passcode.";
+      }
+    }
+
+    function openCrudModal(existingRow = null) {
+      const table = TAB_TO_TABLE[currentTab];
+      const fields = TABLE_SCHEMAS[table] || [];
+      const isEdit = Boolean(existingRow);
+
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modal-overlay" onclick="if(event.target===this) closeModal()">
+          <div class="modal-box">
+            <div class="modal-head">
+              <span>${isEdit ? "Edit Record" : "Add New Record"} (${table})</span>
+              <button class="action-btn" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+              <form onsubmit="saveCrudRecord(event, '${table}', ${isEdit})">
+                ${fields.map(f => `
+                  <div class="form-field">
+                    <label>${f.replace(/_/g, " ").toUpperCase()}</label>
+                    <input type="text" name="${f}" value="${isEdit && existingRow[f] !== undefined && existingRow[f] !== null ? String(existingRow[f]).replace(/"/g, '&quot;') : ''}" ${isEdit && (f==='id' || f==='loan_id' || f==='member_id') ? 'readonly style="background:#f1f5f9;"' : ''}>
+                  </div>`).join("")}
+                <button type="submit" class="btn-primary" style="width:100%;padding:10px;margin-top:6px;">💾 Save to Supabase</button>
+              </form>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function saveCrudRecord(e, table, isEdit) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const payload = {};
+      formData.forEach((v, k) => {
+        if (v !== "") payload[k] = v;
+      });
 
       try {
-        const res = await fetch(url, {
-          method: "DELETE",
-          headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${bearer()}` }
-        });
-        if (!res.ok) throw new Error(await res.text());
-        await loadAllData();
-      } catch (e) {
-        alert("Delete failed: " + e.message);
+        if (isEdit) {
+          const pk = payload.id ? "id" : payload.loan_id ? "loan_id" : payload.member_id ? "member_id" : payload.sl_no ? "sl_no" : "title";
+          const pkVal = encodeURIComponent(payload[pk]);
+          await sbFetch(table, {
+            method: "PATCH",
+            query: `?${pk}=eq.${pkVal}`,
+            body: payload
+          });
+        } else {
+          await sbFetch(table, {
+            method: "POST",
+            prefer: "return=representation",
+            body: payload
+          });
+        }
+        closeModal();
+        await loadAllData(true);
+      } catch (err) {
+        alert("Save failed (check Supabase RLS write policy): " + err.message);
       }
     }
 
-    document.getElementById("tabsNav").addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeTab = btn.dataset.tab;
-      renderTable();
-    });
+    async function deleteRecord(table, idVal, pkCol = "id") {
+      if (!confirm("Delete this record permanently from Supabase?")) return;
+      try {
+        await sbFetch(table, {
+          method: "DELETE",
+          query: `?${pkCol}=eq.${encodeURIComponent(idVal)}`
+        });
+        await loadAllData(true);
+      } catch (err) {
+        alert("Delete failed: " + err.message);
+      }
+    }
 
-    syncAuthButtons();
-    loadAllData();
+    function closeModal() {
+      document.getElementById("modalRoot").innerHTML = "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => loadAllData(false));
   </script>
 </body>
 </html>
